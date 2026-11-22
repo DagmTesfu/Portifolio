@@ -1,520 +1,454 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dagmawi Tesfu is a Software Engineer focused on full-stack products and AI-powered developer tools.">
-  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Dagmawi Tesfu is a Software Engineer in Addis Ababa focused on full-stack products and AI-powered developer tools.">
+  <meta name="theme-color" content="#08090d">
   <meta property="og:title" content="Dagmawi Tesfu | Software Engineer">
   <meta property="og:description" content="Software Engineer focused on full-stack and AI-powered developer tools.">
   <meta property="og:type" content="website">
   <title>Dagmawi Tesfu | Software Engineer</title>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
+        else if (window.matchMedia("(prefers-color-scheme: light)").matches) root.setAttribute("data-theme", "light");
+        if (sessionStorage.getItem("intro-seen") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("skip-intro");
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Noto+Sans+Ethiopic:wght@300..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Intro: "Selam" (hello / peace) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-words">
+      <span>ሰላም</span>
+      <span>Selam</span>
+      <span>Hello</span>
+    </div>
+    <div class="loader-foot">
+      <span>Addis Ababa · 9.03°N 38.74°E</span>
+      <span class="loader-count">000</span>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span></div>
 
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Dagmawi Tesfu, home">DT<span>.</span></a>
+    <a class="brand" href="#top" aria-label="Dagmawi Tesfu, home">
+      <span class="brand-glyph" aria-hidden="true">ዳ</span>
+      <span class="brand-text">Dagmawi<br>Tesfu</span>
+    </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-      <span>Menu</span>
-    </button>
-
-    <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-      <a href="assets/Dagmawi_Tesfu_Temesgen_CV_Updated.pdf" target="_blank" rel="noreferrer" download="Dagmawi_Tesfu_Resume.pdf">Resume</a>
+    <nav class="nav" id="site-navigation" aria-label="Main navigation">
+      <a href="#about" style="--i: 0">About</a>
+      <a href="#work" style="--i: 1">Work</a>
+      <a href="#process" style="--i: 2">Process</a>
+      <a href="#toolkit" style="--i: 3">Toolkit</a>
+      <a href="#terminal" style="--i: 4">Shell</a>
+      <a href="#contact" style="--i: 5">Contact</a>
+      <a class="nav-resume" href="assets/Dagmawi_Tesfu_Temesgen_CV_Updated.pdf" target="_blank" rel="noreferrer" download="Dagmawi_Tesfu_Resume.pdf" style="--i: 6">Resume ↓</a>
+      <span class="nav-pill" aria-hidden="true"></span>
     </nav>
+
+    <div class="header-tools">
+      <button class="palette-trigger" type="button" aria-label="Open quick actions" aria-haspopup="dialog" data-cursor="Search">
+        <kbd data-mod-key>Ctrl</kbd><kbd>K</kbd>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <span class="theme-orb" aria-hidden="true"></span>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="menu-label">Menu</span>
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
   </header>
 
   <main id="main-content">
-    <section class="hero page-shell" id="top">
-      <div class="hero-main reveal">
-        <p class="kicker">Dagmawi Tesfu / Addis Ababa, Ethiopia</p>
-        <h1>I build software<br>that earns its place.</h1>
-        <p class="hero-copy">Software engineer focused on building full-stack products and AI-powered developer tools that solve real-world problems.</p>
-        <div class="hero-actions">
-          <a class="button button-solid" href="#work">See my work</a>
-          <a class="button button-plain" href="mailto:tesfudagmtt@gmail.com">tesfudagmtt@gmail.com</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="fidel-field" aria-hidden="true"></canvas>
+      <div class="hero-inner shell">
+        <div class="hero-meta intro" style="--d: 0ms">
+          <span>Software Engineer</span>
+          <span>Addis Ababa, Ethiopia</span>
+          <span class="avail"><i class="pulse" aria-hidden="true"></i>Open to opportunities</span>
+        </div>
+
+        <h1 class="hero-name" aria-label="Dagmawi Tesfu">
+          <span class="name-line" data-split>Dagmawi</span>
+          <span class="name-line name-line-2"><span data-split>Tesfu</span><span class="hero-geez intro" style="--d: 700ms" lang="am">ዳግማዊ<br>ተስፉ</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-tag intro" style="--d: 500ms">
+            I build software that
+            <span class="rotator" aria-live="off">
+              <span class="rotator-word is-active">earns its place.</span>
+              <span class="rotator-word">works offline.</span>
+              <span class="rotator-word">respects privacy.</span>
+              <span class="rotator-word">ships to production.</span>
+            </span>
+          </p>
+          <div class="hero-side intro" style="--d: 650ms">
+            <p class="hero-copy">Software engineer focused on building full-stack products and AI-powered developer tools that solve real-world problems.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#work" data-magnetic data-cursor="Explore"><span>See my work</span><i aria-hidden="true">↘</i></a>
+              <button class="btn btn-ghost copy-email" type="button" data-copy-email data-cursor="Copy">
+                <span>tesfudagmtt@gmail.com</span><i class="copy-hint" aria-hidden="true">⧉</i>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <aside class="now-panel reveal" aria-label="Current profile">
-        <p class="panel-label">Currently</p>
-        <dl>
-          <div>
-            <dt>Studying</dt>
-            <dd>Computer Science</dd>
-          </div>
-          <div>
-            <dt>Building</dt>
-            <dd>Sit with Him, TabSplit &amp; AccessPilot</dd>
-          </div>
-          <div>
-            <dt>Focus</dt>
-            <dd>Full-stack &amp; AI engineering</dd>
-          </div>
-        </dl>
-        <a href="https://github.com/DagmTesfu" target="_blank" rel="noreferrer">GitHub / DagmTesfu</a>
-      </aside>
+      <div class="hero-ticker intro" style="--d: 850ms">
+        <a class="ticker-scroll" href="#about"><i aria-hidden="true"></i>Scroll to explore</a>
+        <span><b>Addis</b> <time data-clock="gc">--:--</time> EAT</span>
+        <span><b>Ethiopian time</b> <time data-clock="et">--:--</time></span>
+        <span><b>Today</b> <time data-clock="ec-date">—</time></span>
+      </div>
     </section>
 
-    <section class="about page-shell section" id="about">
-      <div class="section-label reveal">
-        <span>01</span>
-        <p>About</p>
-      </div>
+    <!-- ============ MARQUEE ============ -->
+    <div class="bands" aria-hidden="true">
+      <div class="band band-a"><div class="band-track" data-marquee>
+        <span>Full-stack products</span><b>፨</b><span>AI developer tools</span><b>፨</b><span>Offline-first PWAs</span><b>፨</b><span>Accessibility engineering</span><b>፨</b><span>Browser extensions</span><b>፨</b><span>Deterministic systems</span><b>፨</b>
+        <span>Full-stack products</span><b>፨</b><span>AI developer tools</span><b>፨</b><span>Offline-first PWAs</span><b>፨</b><span>Accessibility engineering</span><b>፨</b><span>Browser extensions</span><b>፨</b><span>Deterministic systems</span><b>፨</b>
+      </div></div>
+      <div class="band band-b"><div class="band-track" data-marquee data-reverse>
+        <span>Understand</span><b>→</b><span>Structure</span><b>→</b><span>Build</span><b>→</b><span>Ship</span><b>→</b><span>Repeat</span><b>✳</b>
+        <span>Understand</span><b>→</b><span>Structure</span><b>→</b><span>Build</span><b>→</b><span>Ship</span><b>→</b><span>Repeat</span><b>✳</b>
+        <span>Understand</span><b>→</b><span>Structure</span><b>→</b><span>Build</span><b>→</b><span>Ship</span><b>→</b><span>Repeat</span><b>✳</b>
+        <span>Understand</span><b>→</b><span>Structure</span><b>→</b><span>Build</span><b>→</b><span>Ship</span><b>→</b><span>Repeat</span><b>✳</b>
+      </div></div>
+    </div>
 
-      <div class="about-content reveal">
-        <p class="statement">I learn best by taking an idea from a rough problem to a working product.</p>
-        <div class="about-columns">
-          <p>I am a Computer Science student and software engineer from Ethiopia. I specialize in building full-stack applications and AI-powered developer workflows that turn complex problems into reliable products.</p>
-          <p>My work spans end-to-end engineering: intuitive interfaces, resilient APIs, structured data models, deterministic AI integrations, testing, and production deployment.</p>
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="shell">
+        <header class="section-head reveal">
+          <span class="sec-num"><b lang="am">፩</b><small>01</small></span>
+          <h2 class="sec-title">About</h2>
+          <p class="sec-aside">A Computer Science student who learns by shipping.</p>
+        </header>
+
+        <p class="manifesto" data-scrub>I learn best by taking an idea from a <span class="hl">rough problem</span> to a <span class="hl">working product.</span></p>
+
+        <div class="bento">
+          <article class="tile tile-bio reveal">
+            <p class="tile-label">Who</p>
+            <p>I am a Computer Science student and software engineer from Ethiopia. I specialize in building full-stack applications and AI-powered developer workflows that turn complex problems into reliable products.</p>
+            <p>My work spans end-to-end engineering: intuitive interfaces, resilient APIs, structured data models, deterministic AI integrations, testing, and production deployment.</p>
+          </article>
+
+          <article class="tile tile-time reveal" style="--d: 100ms">
+            <p class="tile-label">Local context</p>
+            <p class="time-lead">In Ethiopia, it's</p>
+            <p class="time-year"><span data-clock="ec-year">2019</span></p>
+            <p class="time-date"><span data-clock="ec-date-am" lang="am">—</span> · <span data-clock="ec-date">—</span></p>
+            <dl class="time-grid">
+              <div><dt>Addis (EAT)</dt><dd><time data-clock="gc">--:--</time></dd></div>
+              <div><dt>Ethiopian clock</dt><dd><time data-clock="et">--:--</time></dd></div>
+            </dl>
+            <p class="time-note">13 months in a year, and the day starts counting at sunrise. I build for every time zone anyway.</p>
+          </article>
+
+          <article class="tile tile-now reveal" style="--d: 150ms">
+            <p class="tile-label">Currently</p>
+            <dl>
+              <div><dt>Studying</dt><dd>Computer Science</dd></div>
+              <div><dt>Building</dt><dd>Sit with Him, TabSplit &amp; AccessPilot</dd></div>
+              <div><dt>Focus</dt><dd>Full-stack &amp; AI engineering</dd></div>
+            </dl>
+          </article>
+
+          <article class="tile tile-github reveal" style="--d: 200ms">
+            <p class="tile-label"><i class="pulse" aria-hidden="true"></i>Live from GitHub</p>
+            <div class="gh-stats">
+              <div><b data-gh="repos">—</b><span>public repos</span></div>
+              <div><b data-gh="followers">—</b><span>followers</span></div>
+            </div>
+            <ul class="gh-repos" data-gh="list"><li class="gh-empty">Fetching latest activity…</li></ul>
+            <a class="tile-link" href="https://github.com/DagmTesfu" target="_blank" rel="noreferrer" data-cursor="Open">github.com/DagmTesfu <i aria-hidden="true">↗</i></a>
+          </article>
+
+          <article class="tile tile-id reveal" style="--d: 250ms">
+            <p class="tile-label">Name</p>
+            <p class="id-geez" lang="am">ዳግማዊ ተስፉ</p>
+            <p class="id-meaning"><span lang="am">ዳግማዊ</span> "the second" · <span lang="am">ተስፉ</span> "his hope"</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- ============ WORK ============ -->
     <section class="work section" id="work">
-      <div class="page-shell">
-        <div class="section-label reveal">
-          <span>02</span>
-          <p>Selected work</p>
+      <div class="shell">
+        <header class="section-head reveal">
+          <span class="sec-num"><b lang="am">፪</b><small>02</small></span>
+          <h2 class="sec-title">Selected work</h2>
+          <p class="sec-aside">Five builds, from offline PWAs to AI tooling. Open any card for the full case study.</p>
+        </header>
+      </div>
+      <div class="stack shell" id="project-stack" aria-label="Projects"></div>
+      <noscript>
+        <div class="shell noscript-list">
+          <p>Projects: <a href="https://sit-with-him.netlify.app">Sit with Him</a>, <a href="https://tab-split-lime.vercel.app/">TabSplit</a>, <a href="https://github.com/DagmTesfu/UnSub">UnSub</a>, AccessPilot, Zebo Sales Operations.</p>
         </div>
+      </noscript>
+    </section>
 
-        <div class="project-list">
-          <article class="project project-featured reveal">
-            <div class="project-index">01</div>
-            <div class="project-heading">
-              <p class="project-type">Progressive Web App (PWA) · Frontend</p>
-              <h2><img src="assets/projects/sit-with-him/logo.jpg" alt="Sit with Him logo" class="project-title-logo" width="36" height="36">Sit with Him</h2>
-            </div>
-            <div class="project-slider" data-slider="sit-with-him" aria-label="Sit with Him PWA screenshots">
-              <div class="slider-track">
-                <div class="slider-slide active" data-caption="01 / Today" data-sub="Distraction-Free Devotional &amp; Lectio Divina">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/sit-with-him/01-today.png" alt="Sit with Him Today screen with daily scripture and arrival prompt" width="479" height="1024" loading="eager" fetchpriority="high" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="02 / Feelings" data-sub="42+ Emotion &amp; Struggle-Based Scripture Mapping">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/sit-with-him/02-feelings.png" alt="Sit with Him Feelings screen categorizing emotions and struggles" width="478" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="03 / Bible Reader" data-sub="KJV, WEB, ASV Offline Bible Parsing Engine">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/sit-with-him/03-bible.png" alt="Sit with Him multi-translation Bible reader with verse indexing" width="481" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="04 / When Tempted" data-sub="Contextual Verses &amp; Stillness Meditation">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/sit-with-him/04-tempted.png" alt="Sit with Him Temptation support and Scripture guidance" width="480" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="05 / Journal" data-sub="Prayer Tracking &amp; Answered Prayer Logs">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/sit-with-him/05-journal.png" alt="Sit with Him Journal and prayer reflections log" width="481" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="slider-controls">
-                <button class="slider-btn slider-prev" type="button" aria-label="Previous screenshot">←</button>
-                <div class="slider-indicators">
-                  <button class="indicator active" type="button" aria-label="Slide 1"></button>
-                  <button class="indicator" type="button" aria-label="Slide 2"></button>
-                  <button class="indicator" type="button" aria-label="Slide 3"></button>
-                  <button class="indicator" type="button" aria-label="Slide 4"></button>
-                  <button class="indicator" type="button" aria-label="Slide 5"></button>
-                </div>
-                <button class="slider-btn slider-next" type="button" aria-label="Next screenshot">→</button>
-              </div>
-              <figcaption class="slider-caption">
-                <span class="caption-title">01 / Today</span>
-                <span class="caption-sub">Distraction-Free Devotional &amp; Lectio Divina</span>
-              </figcaption>
-            </div>
-            <div class="project-body">
-              <p class="project-summary">Distraction-free, offline-first Christian devotional &amp; scripture meditation Progressive Web App. Built with pure zero-dependency vanilla JavaScript and Service Workers for sub-100ms load times, client-side Bible parsing, and 100% private on-device journaling.</p>
-              <div class="project-notes">
-                <div>
-                  <h3>Engineering highlights</h3>
-                  <ul>
-                    <li>Zero-dependency, zero-build vanilla JS architecture (< 100ms load time, minimal memory footprint)</li>
-                    <li>Custom client-side Bible parser indexing KJV, WEB, &amp; ASV offline JSON datasets</li>
-                    <li>Progressive Web App with Service Workers &amp; Cache API for full offline capability on iOS &amp; Android</li>
-                    <li>Dynamic scripture engine mapping 42+ emotions and temptations to contextual verses</li>
-                    <li>100% privacy-first: all notes, prayer tracking, and highlights persist exclusively in client LocalStorage</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Architecture &amp; Stack</h3>
-                  <p>100% client-side PWA. Offline caching, responsive safe-area layout, zero external databases.</p>
-                  <div class="tag-list" style="margin-top: 14px;">
-                    <span>Vanilla JS</span>
-                    <span>Modern CSS3</span>
-                    <span>PWA</span>
-                    <span>Service Workers</span>
-                    <span>Cache API</span>
-                    <span>Web App Manifest</span>
-                    <span>LocalStorage</span>
-                    <span>Netlify</span>
-                  </div>
-                  <div class="project-actions">
-                    <a class="project-link project-link-primary" href="https://sit-with-him.netlify.app" target="_blank" rel="noreferrer">Live App <i aria-hidden="true">↗</i></a>
-                    <a class="project-link" href="https://github.com/DagmTesfu/Sit-With-Him" target="_blank" rel="noreferrer">GitHub <i aria-hidden="true">↗</i></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-index">02</div>
-            <div class="project-heading">
-              <p class="project-type">AI &amp; Consumer Utility</p>
-              <h2>TabSplit</h2>
-            </div>
-            <div class="project-slider" data-slider="tabsplit" aria-label="TabSplit application screenshots">
-              <div class="slider-track">
-                <div class="slider-slide active" data-caption="01 / Snap" data-sub="Landing &amp; How It Works">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup phone-mockup-light">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/tabsplit/01-home.png" alt="TabSplit Home screen showing Split the bill, not the friendship tagline and how it works breakdown" width="501" height="1024" loading="eager" fetchpriority="high" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="02 / Upload" data-sub="Camera &amp; Gallery Receipt Scan">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup phone-mockup-light">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/tabsplit/02-scan.png" alt="TabSplit Scan Receipt screen showing currency picker and photo upload options" width="502" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="03 / Review" data-sub="Gemini Vision Item Extraction">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup phone-mockup-light">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/tabsplit/03-review.png" alt="TabSplit Review Receipt screen showing extracted items and prices from Punjab Restaurant" width="557" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="04 / People" data-sub="Group Member Assignment">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup phone-mockup-light">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/tabsplit/04-people.png" alt="TabSplit People screen showing Biruck and Bemnet assigned to split the bill" width="495" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="slider-slide" data-caption="05 / Summary" data-sub="Deterministic Per-Person Totals">
-                  <div class="phone-mockup-wrapper">
-                    <div class="phone-mockup phone-mockup-light">
-                      <div class="phone-dynamic-island"></div>
-                      <div class="phone-screen">
-                        <img src="assets/projects/tabsplit/05-summary.png" alt="TabSplit Bill Summary screen showing calculated item shares, taxes, and swipe to finalize" width="496" height="1024" loading="lazy" decoding="async">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="slider-controls">
-                <button class="slider-btn slider-prev" type="button" aria-label="Previous screenshot">←</button>
-                <div class="slider-indicators">
-                  <button class="indicator active" type="button" aria-label="Slide 1"></button>
-                  <button class="indicator" type="button" aria-label="Slide 2"></button>
-                  <button class="indicator" type="button" aria-label="Slide 3"></button>
-                  <button class="indicator" type="button" aria-label="Slide 4"></button>
-                  <button class="indicator" type="button" aria-label="Slide 5"></button>
-                </div>
-                <button class="slider-btn slider-next" type="button" aria-label="Next screenshot">→</button>
-              </div>
-              <figcaption class="slider-caption">
-                <span class="caption-title">01 / Snap</span>
-                <span class="caption-sub">Landing &amp; How It Works</span>
-              </figcaption>
-            </div>
-            <div class="project-body">
-              <p class="project-summary">Split the bill. Not the friendship. A mobile-first receipt splitting web application that uses Google Gemini Vision to extract items and prices from restaurant receipts, allows human verification, and calculates exact per-person shares with integer minor-unit math.</p>
-              <div class="project-notes">
-                <div>
-                  <h3>Engineering highlights</h3>
-                  <ul>
-                    <li>Client-side compression (up to 20MB phone photos optimized under 5MB)</li>
-                    <li>Gemini Vision server-side integration keeping API keys secure</li>
-                    <li>Deterministic integer minor-unit arithmetic with largest-remainder rounding</li>
-                    <li>Unique shareable bill links for guest access without account creation</li>
-                    <li>Server-side recalculation, rate limiting &amp; Supabase Row Level Security</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Architecture &amp; Stack</h3>
-                  <p>AI reads → Human confirms → Server calculates → Database stores the truth.</p>
-                  <div class="tag-list" style="margin-top: 14px;">
-                    <span>React</span>
-                    <span>Vite</span>
-                    <span>Node.js</span>
-                    <span>Express</span>
-                    <span>Gemini Vision</span>
-                    <span>Supabase</span>
-                    <span>PostgreSQL</span>
-                    <span>Tailwind CSS</span>
-                  </div>
-                  <div class="project-actions">
-                    <a class="project-link project-link-primary" href="https://tab-split-lime.vercel.app/" target="_blank" rel="noreferrer">Live Demo <i aria-hidden="true">↗</i></a>
-                    <a class="project-link" href="https://github.com/DagmTesfu/TabSplit" target="_blank" rel="noreferrer">GitHub <i aria-hidden="true">↗</i></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-index">03</div>
-            <div class="project-heading">
-              <p class="project-type">Privacy-First Chromium Extension</p>
-              <h2>UnSub</h2>
-            </div>
-            <div class="project-slider" data-slider="unsub" aria-label="UnSub extension application screenshots">
-              <div class="slider-track">
-                <div class="slider-slide active" data-caption="01 / Audit &amp; Track" data-sub="Local Inactivity Monitor">
-                  <img src="assets/projects/unsub/01-tracker.png" alt="UnSub extension dashboard showing active subscription tracking and monthly bleed calculation" width="497" height="627" loading="lazy" decoding="async">
-                </div>
-                <div class="slider-slide" data-caption="02 / 30-Day Alert" data-sub="Direct Cancellation Link">
-                  <img src="assets/projects/unsub/02-alert.png" alt="UnSub 30-day inactivity alert highlighting an unused subscription with direct cancellation button" width="496" height="622" loading="lazy" decoding="async">
-                </div>
-              </div>
-              <div class="slider-controls">
-                <button class="slider-btn slider-prev" type="button" aria-label="Previous screenshot">←</button>
-                <div class="slider-indicators">
-                  <button class="indicator active" type="button" aria-label="Slide 1"></button>
-                  <button class="indicator" type="button" aria-label="Slide 2"></button>
-                </div>
-                <button class="slider-btn slider-next" type="button" aria-label="Next screenshot">→</button>
-              </div>
-              <figcaption class="slider-caption">
-                <span class="caption-title">01 / Audit &amp; Track</span>
-                <span class="caption-sub">Local Inactivity Monitor</span>
-              </figcaption>
-            </div>
-            <div class="project-body">
-              <p class="project-summary">Stop paying for things you don't use. A privacy-first Chromium browser extension that tracks subscription-domain visits locally, detects when a service hasn't been visited in 30+ days, and surfaces direct cancellation links. Zero external servers, zero telemetry, and 100% on-device storage.</p>
-              <div class="project-notes">
-                <div>
-                  <h3>Engineering highlights</h3>
-                  <ul>
-                    <li>Local visit tracking via Chrome Tabs API without saving general browsing history</li>
-                    <li>30-day inactivity detection powered by Manifest V3 background alarms</li>
-                    <li>Direct account-management and cancellation links for zero-friction unsubscription</li>
-                    <li>Native local browser notifications alerting users before recurring renewals</li>
-                    <li>Zero-telemetry architecture — no remote backend, tracking, or data collection</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Architecture &amp; Stack</h3>
-                  <p>Client-side only. All subscription and visit logs reside exclusively in Chrome Local Storage.</p>
-                  <div class="tag-list" style="margin-top: 14px;">
-                    <span>React</span>
-                    <span>Vite</span>
-                    <span>JavaScript</span>
-                    <span>Manifest V3</span>
-                    <span>Chrome Storage API</span>
-                    <span>Chrome Tabs API</span>
-                    <span>Chrome Alarms API</span>
-                    <span>Chrome Notifications API</span>
-                    <span>Tailwind CSS</span>
-                  </div>
-                  <div class="project-actions">
-                    <a class="project-link project-link-primary" href="https://github.com/DagmTesfu/UnSub/releases/tag/v1.0.0" target="_blank" rel="noreferrer" title="Download v1.0.0 (Installed via Chrome Developer Mode)">Download v1.0.0 <i aria-hidden="true">↓</i></a>
-                    <a class="project-link" href="https://github.com/DagmTesfu/UnSub" target="_blank" rel="noreferrer">GitHub <i aria-hidden="true">↗</i></a>
-                    <a class="project-link" href="https://dagmtesfu.github.io/UnSub/PRIVACY" target="_blank" rel="noreferrer">Privacy Policy <i aria-hidden="true">↗</i></a>
-                    <span class="project-link pending" data-placeholder="true" aria-disabled="true" title="Currently submitted and under review for Microsoft Edge Add-ons">Edge Add-ons (In Review)</span>
-                  </div>
-                  <p class="install-note">Note: GitHub release requires Chrome Developer Mode (Load Unpacked). Edge Add-ons store release is currently in review.</p>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-index">04</div>
-            <div class="project-heading">
-              <p class="project-type">Developer tooling <span class="status-pill">Building</span></p>
-              <h2>AccessPilot</h2>
-            </div>
-            <figure class="project-visual">
-              <img src="assets/projects/accesspilot.webp" alt="Interface showing a scanned webpage with WCAG violations highlighted, an AI-generated code fix diff, and a verification status bar" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>Engineering workflow</span><span>Scan / Fix / Verify</span></figcaption>
-            </figure>
-            <div class="project-body">
-              <p class="project-summary">An AI-powered accessibility engineering platform currently under active development. Scans websites and repositories for WCAG 2.2 violations, traces findings to their source code, generates grounded code fixes, applies patches deterministically, and verifies the fix resolved the issue.</p>
-              <div class="project-notes">
-                <div>
-                  <h3>What it handles</h3>
-                  <ul>
-                    <li>Automated axe-based WCAG 2.2 scanning</li>
-                    <li>Source-code location and context tracing</li>
-                    <li>AI-generated, grounded code patches</li>
-                    <li>Deterministic patch application and re-verification</li>
-                    <li>URL safety checks and secure repository handling</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Built with</h3>
-                  <div class="tag-list"><span>Node.js</span><span>axe-core</span><span>AI</span><span>Docker</span><span>REST API</span></div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project reveal">
-            <div class="project-index">05</div>
-            <div class="project-heading">
-              <p class="project-type">Client Project · Operations</p>
-              <h2>Sales Operations &amp; Custom Lottery Platform</h2>
-            </div>
-            <figure class="project-visual-mobile">
-              <img src="assets/projects/zebo-sales-lottery.png" alt="Secure login interface for Zebo Cookies Bazaar operations and Mega Giveaway Draw system" width="565" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>Bazaar operations portal</span><span>Telegram sales &amp; Admin approval</span></figcaption>
-            </figure>
-            <div class="project-body">
-              <p class="project-summary">A private business operations platform custom-built for Zebo Cookies. Combines a Telegram-based daily sales interface for field representatives with a secure administrative financial approval portal and custom promotional lottery engine.</p>
-              <div class="project-notes">
-                <div>
-                  <h3>What it handles</h3>
-                  <ul>
-                    <li>Telegram sales logging: Field reps record daily sales directly in Telegram</li>
-                    <li>Admin financial approvals: Managers review, reconcile, and approve daily collected money</li>
-                    <li>Custom promotional lottery: Algorithmic draw system tailored for marketing campaigns</li>
-                    <li>Role-based access: Secure auth protecting proprietary enterprise data</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3>Project Context</h3>
-                  <p>Built for private client operations — internal dashboard data protected under NDA.</p>
-                  <h3 style="margin-top: 16px;">Built with</h3>
-                  <div class="tag-list"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Supabase</span><span>Telegram Bot API</span><span>React</span></div>
-                </div>
-              </div>
-            </div>
-          </article>
+    <!-- ============ PROCESS (horizontal) ============ -->
+    <section class="process" id="process">
+      <div class="process-sticky">
+        <div class="shell">
+          <header class="section-head">
+            <span class="sec-num"><b lang="am">፫</b><small>03</small></span>
+            <h2 class="sec-title">How I work</h2>
+            <p class="sec-aside">Scroll — the pipeline moves sideways.</p>
+          </header>
+        </div>
+        <div class="process-viewport">
+          <ol class="process-track">
+            <li class="pstep pstep-intro">
+              <p class="pstep-statement">No formal engineering title yet. <span class="hl on">Real experience</span> from building complete systems.</p>
+            </li>
+            <li class="pstep" style="--c: var(--c-lime)">
+              <span class="pstep-glyph" lang="am" aria-hidden="true">፩</span>
+              <span class="pstep-num">Step 01</span>
+              <h3>Understand</h3>
+              <p>Start with the user, the constraint, and the smallest useful version.</p>
+              <svg class="pstep-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14"/></svg>
+            </li>
+            <li class="pstep" style="--c: var(--c-iris)">
+              <span class="pstep-glyph" lang="am" aria-hidden="true">፪</span>
+              <span class="pstep-num">Step 02</span>
+              <h3>Structure</h3>
+              <p>Plan the interface, data, access rules, and service boundaries.</p>
+              <svg class="pstep-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="3"/><rect x="36" y="8" width="20" height="20" rx="3"/><rect x="8" y="36" width="48" height="20" rx="3"/></svg>
+            </li>
+            <li class="pstep" style="--c: var(--c-teal)">
+              <span class="pstep-glyph" lang="am" aria-hidden="true">፫</span>
+              <span class="pstep-num">Step 03</span>
+              <h3>Build</h3>
+              <p>Connect the frontend, backend, database, and external APIs.</p>
+              <svg class="pstep-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 18L8 32l14 14M42 18l14 14-14 14M36 12l-8 40"/></svg>
+            </li>
+            <li class="pstep" style="--c: var(--c-pink)">
+              <span class="pstep-glyph" lang="am" aria-hidden="true">፬</span>
+              <span class="pstep-num">Step 04</span>
+              <h3>Ship</h3>
+              <p>Deploy, test real flows, debug failures, and improve what matters.</p>
+              <svg class="pstep-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c10 8 14 20 12 32H20C18 26 22 14 32 6z"/><circle cx="32" cy="24" r="4"/><path d="M20 38l-8 10h12M44 38l8 10H40M28 48v8M36 48v8"/></svg>
+            </li>
+          </ol>
+        </div>
+        <div class="shell process-foot">
+          <div class="process-bar" aria-hidden="true"><span></span></div>
+          <span class="process-count" aria-hidden="true"><b>00</b> / 04</span>
         </div>
       </div>
     </section>
 
-    <section class="practice page-shell section" id="practice">
-      <div class="section-label reveal">
-        <span>03</span>
-        <p>How I work</p>
-      </div>
+    <!-- ============ TOOLKIT (keyboard) ============ -->
+    <section class="toolkit section" id="toolkit">
+      <div class="shell">
+        <header class="section-head reveal">
+          <span class="sec-num"><b lang="am">፬</b><small>04</small></span>
+          <h2 class="sec-title">Toolkit</h2>
+          <p class="sec-aside">The keys I press every day. Try typing on your keyboard.</p>
+        </header>
 
-      <div class="practice-layout">
-        <p class="statement reveal">No formal engineering title yet. Real experience from building complete systems.</p>
-        <ol class="process-list reveal">
-          <li><span>Understand</span><p>Start with the user, the constraint, and the smallest useful version.</p></li>
-          <li><span>Structure</span><p>Plan the interface, data, access rules, and service boundaries.</p></li>
-          <li><span>Build</span><p>Connect the frontend, backend, database, and external APIs.</p></li>
-          <li><span>Ship</span><p>Deploy, test real flows, debug failures, and improve what matters.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="skills page-shell section" id="skills">
-      <div class="section-label reveal">
-        <span>04</span>
-        <p>Toolkit</p>
-      </div>
-
-      <div class="skill-rows reveal">
-        <div><h2>Frontend</h2><p>React, Next.js, JavaScript, TypeScript, Tailwind CSS</p></div>
-        <div><h2>Backend</h2><p>Node.js, Express.js, REST APIs</p></div>
-        <div><h2>Data</h2><p>PostgreSQL, Supabase, SQL</p></div>
-        <div><h2>AI</h2><p>OpenAI API, AI-assisted code analysis, AI code generation/patching</p></div>
-        <div><h2>Engineering</h2><p>Git, GitHub, Docker, Manifest V3, PWA &amp; Service Workers, Chrome APIs, WCAG 2.2, axe</p></div>
-        <div><h2>Deployment</h2><p>Vercel, Netlify</p></div>
+        <div class="kb-legend reveal" role="group" aria-label="Filter skills by category" id="kb-legend"></div>
+        <div class="keyboard reveal" id="keyboard">
+          <div class="kb-top" aria-hidden="true"><span>DT-26 · Tactile</span><span class="kb-leds"><i></i><i></i><i></i></span></div>
+          <ul class="kb-keys" id="kb-keys" aria-label="Skills"></ul>
+        </div>
       </div>
     </section>
 
+    <!-- ============ TERMINAL ============ -->
+    <section class="terminal-section section" id="terminal">
+      <div class="shell">
+        <header class="section-head reveal">
+          <span class="sec-num"><b lang="am">፭</b><small>05</small></span>
+          <h2 class="sec-title">Shell</h2>
+          <p class="sec-aside">Prefer the command line? Talk to my portfolio. Type <code>help</code>.</p>
+        </header>
+
+        <div class="term reveal" id="term">
+          <div class="term-bar">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">dagmawi@addis: ~</span>
+            <span class="term-tag">zsh</span>
+          </div>
+          <div class="term-body" id="term-body" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="term-input" id="term-form" autocomplete="off">
+            <label for="term-in" class="term-prompt"><b>dagmawi@addis</b>:<i>~</i>$</label>
+            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type a command…">
+          </form>
+          <div class="term-chips" aria-label="Suggested commands">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="date">date</button>
+            <button type="button" data-cmd="sudo hire-me">sudo hire-me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT (boarding pass) ============ -->
     <section class="contact section" id="contact">
-      <div class="page-shell contact-layout">
+      <div class="shell contact-grid">
         <div class="contact-intro reveal">
-          <div class="section-label">
-            <span>05</span>
-            <p>Contact</p>
-          </div>
-          <h2>Have a role, project,<br>or useful idea?</h2>
-          <p>I am open to software engineering opportunities, internships, and thoughtful collaborations.</p>
+          <header class="section-head section-head-compact">
+            <span class="sec-num"><b lang="am">፮</b><small>06</small></span>
+            <h2 class="sec-title">Contact</h2>
+          </header>
+          <p class="contact-title">Have a role, project, or <span class="hl on">useful idea?</span></p>
+          <p class="contact-copy">I am open to software engineering opportunities, internships, and thoughtful collaborations.</p>
           <div class="direct-links">
-            <a href="mailto:tesfudagmtt@gmail.com">Email</a>
-            <a href="https://github.com/DagmTesfu" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/dagmawi-tesfu-3a7644419" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="mailto:tesfudagmtt@gmail.com" data-cursor="Write">Email <i aria-hidden="true">↗</i></a>
+            <a href="https://github.com/DagmTesfu" target="_blank" rel="noreferrer" data-cursor="Open">GitHub <i aria-hidden="true">↗</i></a>
+            <a href="https://www.linkedin.com/in/dagmawi-tesfu-3a7644419" target="_blank" rel="noreferrer" data-cursor="Open">LinkedIn <i aria-hidden="true">↗</i></a>
+            <button type="button" data-copy-email data-cursor="Copy">Copy email <i aria-hidden="true">⧉</i></button>
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/mlgkzbyb" method="POST">
-          <div class="field-row">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required>
+        <form class="ticket reveal" id="contact-form" action="https://formspree.io/f/mlgkzbyb" method="POST" style="--d: 120ms">
+          <div class="ticket-main">
+            <div class="ticket-top">
+              <span>Boarding pass</span>
+              <span>Flight DT-<span data-year>2026</span></span>
+            </div>
+            <div class="ticket-route" aria-hidden="true">
+              <div class="route-end">
+                <small>From</small>
+                <b>ADD</b>
+                <span>Addis Ababa</span>
+              </div>
+              <div class="route-line"><i class="route-plane">✈</i></div>
+              <div class="route-end route-end-to">
+                <small>To</small>
+                <b id="ticket-to">YOU</b>
+                <span>Your team</span>
+              </div>
+            </div>
+
+            <div class="ticket-fields">
+              <div class="tfield">
+                <label for="name">Passenger name</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+              </div>
+              <div class="tfield">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+              </div>
+              <input type="hidden" name="_subject" value="New portfolio message for Dagmawi Tesfu">
+              <div class="tfield tfield-wide">
+                <label for="message">Message <span class="char-count" id="char-count" aria-hidden="true">0 / 2000</span></label>
+                <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Tell me about the role, project, or idea…" required></textarea>
+              </div>
+            </div>
+
+            <button class="ticket-submit" type="submit" data-magnetic data-cursor="Send"><span>Send message</span><i aria-hidden="true">→</i></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </div>
-          <div class="field-row">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+
+          <div class="ticket-stub" aria-hidden="true">
+            <dl>
+              <div><dt>Gate</dt><dd>Open</dd></div>
+              <div><dt>Seat</dt><dd>SWE</dd></div>
+              <div><dt>Class</dt><dd>Full-stack</dd></div>
+              <div><dt>Boarding</dt><dd><time data-clock="gc">--:--</time></dd></div>
+            </dl>
+            <div class="barcode"></div>
           </div>
-          <input type="hidden" name="_subject" value="New portfolio message for Dagmawi Tesfu">
-          <div class="field-row">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </div>
-          <button class="submit-button" type="submit"><span>Send message</span><i aria-hidden="true">-></i></button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <div class="ticket-stamp" aria-hidden="true">Sent<small>Talk soon</small></div>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer page-shell">
-    <p>Dagmawi Tesfu <span id="current-year">2026</span></p>
-    <a href="#top">Back to top</a>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="shell">
+      <p class="footer-kicker">Got something worth building?</p>
+      <a class="footer-cta" href="mailto:tesfudagmtt@gmail.com" data-cursor="Say hi">
+        <span class="footer-cta-text" data-text="Let's build.">Let's build.</span>
+      </a>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-label">Contact</p>
+          <a href="mailto:tesfudagmtt@gmail.com">tesfudagmtt@gmail.com</a>
+          <a href="assets/Dagmawi_Tesfu_Temesgen_CV_Updated.pdf" target="_blank" rel="noreferrer" download="Dagmawi_Tesfu_Resume.pdf">Resume (PDF)</a>
+        </div>
+        <div>
+          <p class="footer-label">Elsewhere</p>
+          <a href="https://github.com/DagmTesfu" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/dagmawi-tesfu-3a7644419" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+        <div>
+          <p class="footer-label">Local time</p>
+          <p><time data-clock="gc">--:--</time> EAT</p>
+          <p><time data-clock="et">--:--</time> Ethiopian</p>
+        </div>
+        <div class="footer-geez" lang="am" aria-hidden="true">ዳግማዊ<br>ተስፉ</div>
+      </div>
+      <div class="footer-base">
+        <p>© <span data-year>2026</span> Dagmawi Tesfu · Made in Addis Ababa</p>
+        <p><span data-clock="ec-year">2019</span> EC / <span data-year>2026</span> GC</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
   </footer>
+
+  <!-- Case study overlay -->
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+    <div class="case-scroll" id="case-scroll">
+      <div class="case-bar">
+        <button class="case-back" type="button" data-case-close data-cursor="Back">← All work</button>
+        <span class="case-count" id="case-count"></span>
+        <button class="case-x" type="button" data-case-close aria-label="Close case study">✕</button>
+      </div>
+      <div class="case-content" id="case-content"></div>
+    </div>
+  </div>
+
+  <a class="to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="22"/><circle class="ring" cx="24" cy="24" r="22"/></svg>
+    <span aria-hidden="true">↑</span>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="palette" id="palette" aria-label="Quick actions">
+    <div class="palette-search">
+      <span class="palette-icon" aria-hidden="true">⌕</span>
+      <input type="text" id="palette-input" placeholder="Jump to a project, section, or action…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="palette-list" role="listbox" aria-label="Actions"></ul>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> select</span>
+      <span class="palette-brand" lang="am">ዳ · quick actions</span>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
