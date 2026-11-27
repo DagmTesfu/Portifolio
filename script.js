@@ -14,11 +14,11 @@ const PROJECTS = [
     kind: "Offline-first PWA",
     status: "Live",
     focus: "Offline & privacy",
-    color: "#e2cf8f",
-    card: "#111a14",
+    color: "#dec79b",
+    card: "#111612",
     logo: "assets/projects/sit-with-him/logo.jpg",
     frame: "phone",
-    short: "Distraction-free, offline-first Christian devotional & scripture meditation app — zero dependencies, sub-100ms loads, fully private journaling.",
+    short: "Offline-first devotional & Bible PWA. Zero dependencies, <100ms load, 100% private.",
     summary: "Distraction-free, offline-first Christian devotional & scripture meditation Progressive Web App. Built with pure zero-dependency vanilla JavaScript and Service Workers for sub-100ms load times, client-side Bible parsing, and 100% private on-device journaling.",
     metrics: [["<100ms", "load time, zero build step"], ["3", "Bible translations, fully offline"], ["42+", "emotions mapped to scripture"]],
     highlights: [
@@ -50,10 +50,10 @@ const PROJECTS = [
     kind: "Mobile-first web app",
     status: "Live demo",
     focus: "AI + exact math",
-    color: "#c6ff3d",
-    card: "#10140a",
+    color: "#66d4b0",
+    card: "#0d1614",
     frame: "phone-light",
-    short: "Split the bill. Not the friendship. Gemini Vision reads the receipt, a human confirms, and the server calculates exact per-person shares.",
+    short: "AI receipt splitter using Gemini Vision with exact integer math per person.",
     summary: "Split the bill. Not the friendship. A mobile-first receipt splitting web application that uses Google Gemini Vision to extract items and prices from restaurant receipts, allows human verification, and calculates exact per-person shares with integer minor-unit math.",
     metrics: [["20MB → 5MB", "client-side photo compression"], ["Exact", "integer minor-unit shares"], ["No account", "needed to join a bill"]],
     highlights: [
@@ -85,10 +85,10 @@ const PROJECTS = [
     kind: "Browser extension",
     status: "v1.0.0 released",
     focus: "Privacy-first",
-    color: "#a99cff",
-    card: "#130f24",
+    color: "#9ea8ff",
+    card: "#111021",
     frame: "browser",
-    short: "Stop paying for things you don't use. Tracks subscription visits locally, flags 30+ days of inactivity, and surfaces direct cancellation links.",
+    short: "Privacy-first Chromium extension flagging unused subscriptions after 30 days.",
     summary: "Stop paying for things you don't use. A privacy-first Chromium browser extension that tracks subscription-domain visits locally, detects when a service hasn't been visited in 30+ days, and surfaces direct cancellation links. Zero external servers, zero telemetry, and 100% on-device storage.",
     metrics: [["30-day", "inactivity detection"], ["0", "external servers"], ["0", "telemetry or tracking"]],
     highlights: [
@@ -121,10 +121,10 @@ const PROJECTS = [
     status: "Building",
     building: true,
     focus: "WCAG 2.2 accessibility",
-    color: "#4fe3d0",
-    card: "#0a1a1e",
+    color: "#7ec4f5",
+    card: "#0b141c",
     frame: "wide",
-    short: "An AI-powered accessibility engineering platform: scan for WCAG 2.2 violations, trace them to source, generate grounded fixes, and verify.",
+    short: "AI accessibility platform: scan WCAG 2.2 issues, trace to code, patch, and verify.",
     summary: "An AI-powered accessibility engineering platform currently under active development. Scans websites and repositories for WCAG 2.2 violations, traces findings to their source code, generates grounded code fixes, applies patches deterministically, and verifies the fix resolved the issue.",
     metrics: [["WCAG 2.2", "axe-based scanning"], ["5 steps", "scan → trace → fix → apply → verify"], ["Building", "active development"]],
     highlights: [
@@ -150,10 +150,10 @@ const PROJECTS = [
     kind: "Client platform",
     status: "Private (NDA)",
     focus: "Business operations",
-    color: "#ff8cc4",
-    card: "#200e19",
+    color: "#e39bc2",
+    card: "#1a1016",
     frame: "phone",
-    short: "A private operations platform for Zebo Cookies: Telegram sales logging for field reps, an admin approval portal, and a custom lottery engine.",
+    short: "Private client platform: Telegram field sales, admin approvals, and promotional lottery.",
     summary: "A private business operations platform custom-built for Zebo Cookies. Combines a Telegram-based daily sales interface for field representatives with a secure administrative financial approval portal and custom promotional lottery engine.",
     metrics: [["Telegram", "daily sales logging for reps"], ["Admin", "financial approval portal"], ["Custom", "promotional lottery engine"]],
     highlights: [
@@ -173,11 +173,11 @@ const PROJECTS = [
 ];
 
 const SKILL_CATS = {
-  frontend: { label: "Frontend", c: "var(--c-lime)" },
-  backend: { label: "Backend", c: "var(--c-iris)" },
-  data: { label: "Data", c: "var(--c-teal)" },
-  ai: { label: "AI", c: "var(--c-pink)" },
-  engineering: { label: "Engineering", c: "var(--c-sand)" },
+  frontend: { label: "Frontend", c: "var(--c-gold)" },
+  backend: { label: "Backend", c: "var(--c-indigo)" },
+  data: { label: "Data", c: "var(--c-jade)" },
+  ai: { label: "AI", c: "var(--c-rose)" },
+  engineering: { label: "Engineering", c: "var(--c-silver)" },
   deploy: { label: "Deployment", c: "var(--c-sky)" }
 };
 
@@ -195,40 +195,106 @@ const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE_POINTER = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /* ==========================================================================
-   Boot
+   Unified Scroll & Resize Engine
    ========================================================================== */
+const scrollTasks = [];
+const resizeTasks = [];
+const onScrollFrame = (fn) => scrollTasks.push(fn);
+const onResizeFrame = (fn) => resizeTasks.push(fn);
+
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   renderKeyboard();
 
+  setupSound();
   setupLoader();
   setupTheme();
   setupNavigation();
   setupNavPill();
-  setupScrollEffects();
-  setupActiveNavigation();
   setupSplitName();
-  setupRotator();
+  setupHeroSpotlight();
   setupFidelField();
   setupReveal();
-  setupManifesto();
-  setupMarquee();
-  setupTiles();
+  setupAboutBlueprint();
   setupClocks();
-  setupGitHub();
   setupProjectCards();
   setupCaseStudy();
-  setupProcess();
   setupKeyboard();
   setupTerminal();
   setupContact();
   setupCopyEmail();
-  setupMagnetic();
-  setupCursor();
   setupPalette();
+  setupUnifiedScrollEngine();
 
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 });
+
+function setupUnifiedScrollEngine() {
+  const header = $(".site-header");
+  const root = document.documentElement;
+  const toTop = $(".to-top");
+  const navLinks = $$(".nav a[href^='#']");
+  const sections = navLinks.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+
+  let lastY = scrollY;
+  let maxScroll = Math.max(1, root.scrollHeight - innerHeight);
+  let sectionOffsets = [];
+  let currentSectionId = null;
+  let scrollTicking = false;
+  let resizeTimer = null;
+
+  const measureAll = () => {
+    maxScroll = Math.max(1, root.scrollHeight - innerHeight);
+    sectionOffsets = sections.map((s) => ({
+      id: s.id,
+      top: s.getBoundingClientRect().top + scrollY
+    }));
+    resizeTasks.forEach((fn) => fn());
+  };
+
+  const runScrollFrame = () => {
+    scrollTicking = false;
+    const y = scrollY;
+    const vh = innerHeight;
+
+    const progress = maxScroll > 0 ? clamp(y / maxScroll, 0, 1) : 0;
+    root.style.setProperty("--progress", progress.toFixed(4));
+    header.classList.toggle("scrolled", y > 24);
+
+    if (!document.body.classList.contains("menu-open")) {
+      if (y > 600 && y > lastY + 8) header.classList.add("hidden");
+      else if (y < lastY - 8 || y <= 600) header.classList.remove("hidden");
+    }
+    toTop.classList.toggle("show", y > vh * 0.85);
+    lastY = y;
+
+    const mid = y + vh * 0.4;
+    let activeId = null;
+    for (let i = 0; i < sectionOffsets.length; i++) {
+      if (sectionOffsets[i].top <= mid) activeId = sectionOffsets[i].id;
+    }
+    if (activeId !== currentSectionId) {
+      currentSectionId = activeId;
+      navLinks.forEach((l) => l.classList.toggle("active", activeId !== null && l.getAttribute("href") === `#${activeId}`));
+      document.dispatchEvent(new CustomEvent("activesection"));
+    }
+
+    for (let i = 0; i < scrollTasks.length; i++) scrollTasks[i](y, vh);
+  };
+
+  addEventListener("scroll", () => {
+    if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(runScrollFrame); }
+  }, { passive: true });
+
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { measureAll(); runScrollFrame(); }, 100);
+  }, { passive: true });
+
+  if (document.fonts) document.fonts.ready.then(() => { measureAll(); runScrollFrame(); });
+  measureAll();
+  runScrollFrame();
+}
 
 /* ==========================================================================
    Helpers
@@ -263,16 +329,10 @@ async function copyEmail(trigger) {
   }
 }
 
-function downloadResume() {
-  const a = document.createElement("a");
-  a.href = RESUME;
-  a.download = "Dagmawi_Tesfu_Resume.pdf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+function openResume() {
+  window.open(RESUME, "_blank", "noopener");
 }
 
-/* Ge'ez (Ethiopic) numerals */
 function toGeez(n) {
   const ones = ["", "፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱"];
   const tens = ["", "፲", "፳", "፴", "፵", "፶", "፷", "፸", "፹", "፺"];
@@ -282,7 +342,6 @@ function toGeez(n) {
   return (h > 1 ? two(h) : "") + "፻" + two(n % 100);
 }
 
-/* Ethiopian calendar from a Gregorian Y/M/D */
 const EC_MONTHS = ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazia", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"];
 const EC_MONTHS_AM = ["መስከረም", "ጥቅምት", "ኅዳር", "ታኅሣሥ", "ጥር", "የካቲት", "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜን"];
 
@@ -323,32 +382,129 @@ function addisNow() {
 }
 
 /* ==========================================================================
-   Loader
+   Web Audio Tactile Sound Engine (zero external audio files)
+   ========================================================================== */
+const sfx = (() => {
+  let ctx = null;
+  let enabled = true;
+  try {
+    const saved = localStorage.getItem("sfx");
+    if (saved === "off") enabled = false;
+  } catch (e) { /* ignore */ }
+
+  const getCtx = () => {
+    if (!enabled) return null;
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  };
+
+  // Tactile mechanical keycap switch click/thock
+  const key = (freq = 165) => {
+    const c = getCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq * 1.6, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + 0.042);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain).connect(c.destination);
+    osc.start(now);
+    osc.stop(now + 0.048);
+  };
+
+  // Crisp horology / UI selector tick
+  const tick = (freq = 540) => {
+    const c = getCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.7, now + 0.028);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    osc.connect(gain).connect(c.destination);
+    osc.start(now);
+    osc.stop(now + 0.032);
+  };
+
+  // Warm Ethiopian Tizita pentatonic chord chime
+  const chime = () => {
+    const c = getCtx();
+    if (!c) return;
+    const notes = [261.63, 293.66, 329.63, 392.0, 523.25];
+    notes.forEach((f, i) => {
+      const now = c.currentTime + i * 0.055;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.038, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+      osc.connect(gain).connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    });
+  };
+
+  const toggle = () => {
+    enabled = !enabled;
+    try { localStorage.setItem("sfx", enabled ? "on" : "off"); } catch (e) { /* ignore */ }
+    if (enabled) chime();
+    return enabled;
+  };
+
+  return { key, tick, chime, toggle, isEnabled: () => enabled };
+})();
+
+function setupSound() {
+  const btn = $(".sound-toggle");
+  if (!btn) return;
+  const sync = () => {
+    const on = sfx.isEnabled();
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("title", on ? "UI sound: On" : "UI sound: Off");
+  };
+  sync();
+  btn.addEventListener("click", () => {
+    const on = sfx.toggle();
+    sync();
+    toast(on ? "♪ Tactile audio enabled" : "Tactile audio muted");
+  });
+}
+
+/* ==========================================================================
+   Original Full-Screen "ሰላም / Selam / Hello" Loader (NO ዳ circle)
    ========================================================================== */
 function setupLoader() {
   const root = document.documentElement;
   const loader = $(".loader");
-  const finish = () => {
-    document.body.classList.add("loaded");
-    try { sessionStorage.setItem("intro-seen", "1"); } catch (e) { /* ignore */ }
-  };
+  if (!loader) return;
 
-  if (root.classList.contains("skip-intro") || location.hash.startsWith("#/work/")) {
-    if (loader) loader.remove();
-    requestAnimationFrame(finish);
+  if (root.classList.contains("skip-loader") || location.hash.startsWith("#/work/")) {
+    loader.remove();
     return;
   }
 
   const words = $$(".loader-words span", loader);
   const count = $(".loader-count", loader);
   const start = performance.now();
-  const DURATION = 1900;
+  const DURATION = 1650;
 
   words.forEach((word, i) => {
     setTimeout(() => {
       if (words[i - 1]) { words[i - 1].classList.remove("in"); words[i - 1].classList.add("out"); }
       word.classList.add("in");
-    }, 80 + i * 560);
+      sfx.tick(420 + i * 110);
+    }, 60 + i * 480);
   });
 
   const tick = (now) => {
@@ -360,9 +516,9 @@ function setupLoader() {
 
   setTimeout(() => {
     loader.classList.add("done");
-    finish();
-    setTimeout(() => loader.remove(), 1100);
-  }, DURATION + 150);
+    sfx.chime();
+    setTimeout(() => loader.remove(), 950);
+  }, DURATION + 120);
 }
 
 /* ==========================================================================
@@ -376,7 +532,7 @@ function setupTheme() {
   const sync = () => {
     const dark = root.getAttribute("data-theme") === "dark";
     toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    meta.setAttribute("content", dark ? "#08090d" : "#efede6");
+    meta.setAttribute("content", dark ? "#07080b" : "#f3f0e8");
     document.dispatchEvent(new CustomEvent("themechange"));
   };
 
@@ -396,7 +552,7 @@ function setupTheme() {
     document.startViewTransition(apply).ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 800, easing: "cubic-bezier(0.76, 0, 0.24, 1)", pseudoElement: "::view-transition-new(root)" }
+        { duration: 680, easing: "cubic-bezier(0.76, 0, 0.24, 1)", pseudoElement: "::view-transition-new(root)" }
       );
     }).catch(() => {});
   };
@@ -431,7 +587,7 @@ function setupNavigation() {
 
   $$("a", nav).forEach((a) => a.addEventListener("click", close));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) close(); });
-  window.addEventListener("resize", () => { if (innerWidth > 980 && nav.classList.contains("open")) close(); });
+  onResizeFrame(() => { if (innerWidth > 980 && nav.classList.contains("open")) close(); });
 }
 
 function setupNavPill() {
@@ -454,69 +610,15 @@ function setupNavPill() {
   nav.addEventListener("mouseleave", toActive);
   nav.addEventListener("focusout", toActive);
   document.addEventListener("activesection", toActive);
-  window.addEventListener("resize", toActive);
-  if (document.fonts) document.fonts.ready.then(toActive);
-}
-
-function setupScrollEffects() {
-  const header = $(".site-header");
-  const root = document.documentElement;
-  const toTop = $(".to-top");
-  let lastY = scrollY;
-  let ticking = false;
-
-  const update = () => {
-    const y = scrollY;
-    const max = root.scrollHeight - innerHeight;
-    root.style.setProperty("--progress", (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4));
-    header.classList.toggle("scrolled", y > 30);
-    if (!document.body.classList.contains("menu-open")) {
-      if (y > 600 && y > lastY + 6) header.classList.add("hidden");
-      else if (y < lastY - 6 || y <= 600) header.classList.remove("hidden");
-    }
-    toTop.classList.toggle("show", y > innerHeight);
-    lastY = y;
-    ticking = false;
-  };
-
-  addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-}
-
-function setupActiveNavigation() {
-  const links = $$(".nav a[href^='#']");
-  const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
-  let current = null;
-  let raf = null;
-
-  const update = () => {
-    raf = null;
-    const mid = scrollY + innerHeight * 0.4;
-    let active = null;
-    sections.forEach((s) => {
-      const top = s.getBoundingClientRect().top + scrollY;
-      if (top <= mid) active = s;
-    });
-    const id = active ? active.id : null;
-    if (id === current) return;
-    current = id;
-    links.forEach((l) => l.classList.toggle("active", id !== null && l.getAttribute("href") === `#${id}`));
-    document.dispatchEvent(new CustomEvent("activesection"));
-  };
-
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  update();
+  onResizeFrame(toActive);
 }
 
 /* ==========================================================================
-   Hero — split name with variable-font proximity, rotator, Fidel field
+   Hero — Variable-font proximity name, Rotator, Ge'ez Fidel Canvas
    ========================================================================== */
 function setupSplitName() {
   const hero = $(".hero");
   const targets = $$(".hero-name [data-split]");
-  let index = 0;
   const chars = [];
 
   targets.forEach((target) => {
@@ -526,11 +628,9 @@ function setupSplitName() {
       const span = document.createElement("span");
       span.className = "ch";
       span.setAttribute("aria-hidden", "true");
-      span.style.setProperty("--cd", `${180 + index * 45}ms`);
       span.textContent = letter;
       target.appendChild(span);
       chars.push(span);
-      index++;
     });
   });
 
@@ -538,49 +638,264 @@ function setupSplitName() {
 
   let raf = null;
   let pointer = null;
+  let centers = [];
+
+  const cacheCenters = () => {
+    centers = chars.map((ch) => {
+      const r = ch.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 + scrollY };
+    });
+  };
+  onResizeFrame(cacheCenters);
 
   const apply = () => {
     raf = null;
-    chars.forEach((ch) => {
+    if (!centers.length) cacheCenters();
+    const py = pointer ? pointer.y + scrollY : 0;
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
       if (!pointer) {
         ch.style.removeProperty("--wg");
         ch.style.removeProperty("--wd");
-        return;
+        continue;
       }
-      const r = ch.getBoundingClientRect();
-      const d = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
-      const f = clamp(1 - d / 420, 0, 1);
+      const c = centers[i];
+      const d = Math.hypot(pointer.x - c.cx, py - c.cy);
+      const f = clamp(1 - d / 400, 0, 1);
       const eased = f * f * (3 - 2 * f);
-      ch.style.setProperty("--wg", Math.round(260 + 540 * eased));
-      ch.style.setProperty("--wd", Math.round(78 + 22 * eased));
-    });
+      ch.style.setProperty("--wg", Math.round(320 + 480 * eased));
+      ch.style.setProperty("--wd", Math.round(80 + 20 * eased));
+    }
   };
 
+  hero.addEventListener("pointerenter", cacheCenters, { passive: true });
   hero.addEventListener("pointermove", (e) => {
     pointer = { x: e.clientX, y: e.clientY };
     if (!raf) raf = requestAnimationFrame(apply);
-  });
+  }, { passive: true });
   hero.addEventListener("pointerleave", () => {
     pointer = null;
     if (!raf) raf = requestAnimationFrame(apply);
-  });
+  }, { passive: true });
 }
 
-function setupRotator() {
-  const words = $$(".rotator-word");
-  if (words.length < 2 || REDUCED) return;
-  let i = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    const current = words[i];
-    i = (i + 1) % words.length;
-    const next = words[i];
-    current.classList.remove("is-active");
-    current.classList.add("is-leaving");
-    next.classList.remove("is-leaving");
-    next.classList.add("is-active");
-    setTimeout(() => current.classList.remove("is-leaving"), 750);
-  }, 2600);
+function setupHeroSpotlight() {
+  const canvas = $("#astrolabe-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const readout = $("#inst-readout");
+  const pads = $$(".tizita-pad");
+
+  // Ethiopian Tizita Major Pentatonic (C4, D4, E4, G4, A4)
+  const NOTES = [
+    { glyph: "ሀ", name: "C4", freq: 261.63 },
+    { glyph: "ለ", name: "D4", freq: 293.66 },
+    { glyph: "ሐ", name: "E4", freq: 329.63 },
+    { glyph: "መ", name: "G4", freq: 392.00 },
+    { glyph: "ሠ", name: "A4", freq: 440.00 }
+  ];
+
+  const ORBIT_GLYPHS = ["ሀ", "ለ", "ሐ", "መ", "ሠ", "ረ", "ሰ", "ቀ", "በ", "ተ", "ነ", "አ"];
+  let rotY = 0.4;
+  let rotX = -0.25;
+  let velY = 0.006;
+  let velX = 0;
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  let pulse = 0;
+  let waveFreq = 261.63;
+  let phase = 0;
+  let visible = true;
+  let running = false;
+
+  const playTizita = (idx) => {
+    const n = NOTES[idx];
+    if (!n) return;
+    pulse = 1;
+    waveFreq = n.freq;
+    if (readout) readout.textContent = `TIZITA · ${n.name} · ${n.freq.toFixed(1)} Hz`;
+    pads.forEach((p, i) => p.classList.toggle("is-playing", i === idx));
+    setTimeout(() => pads[idx] && pads[idx].classList.remove("is-playing"), 320);
+
+    // Trigger background Fidel canvas ripple too
+    document.dispatchEvent(new CustomEvent("fidelpulse"));
+
+    // Synthesize warm resonant Tizita note
+    if (!sfx.isEnabled()) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!window._tizitaCtx) window._tizitaCtx = new AC();
+    const ac = window._tizitaCtx;
+    if (ac.state === "suspended") ac.resume().catch(() => {});
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const sub = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = "sine";
+    sub.type = "triangle";
+    osc.frequency.setValueAtTime(n.freq, now);
+    sub.frequency.setValueAtTime(n.freq * 0.5, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.085, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+    osc.connect(gain);
+    sub.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    sub.start(now);
+    osc.stop(now + 0.68);
+    sub.stop(now + 0.68);
+  };
+
+  pads.forEach((pad) => {
+    pad.addEventListener("click", () => playTizita(Number(pad.dataset.note)));
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    velY = dx * 0.012;
+    velX = clamp(dy * 0.012, -0.06, 0.06);
+    rotY += velY;
+    rotX = clamp(rotX + velX, -1.1, 1.1);
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+
+  const draw = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 340;
+    const h = canvas.clientHeight || 270;
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue("--accent").trim() || "#dec79b";
+    const faint = styles.getPropertyValue("--faint").trim() || "#5f616d";
+
+    const cx = w / 2;
+    const cy = h / 2 - 10;
+    const R = Math.min(w, h) * 0.34 * (1 + pulse * 0.08);
+
+    if (!dragging && !REDUCED) {
+      rotY += velY;
+      velY += (0.006 - velY) * 0.05;
+    }
+    pulse *= 0.92;
+    phase += 0.08 + pulse * 0.14;
+
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const project = (x, y, z) => {
+      const x1 = x * cosY - z * sinY;
+      const z1 = z * cosY + x * sinY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = z1 * cosX + y * sinX;
+      const scale = 280 / (280 + z2);
+      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2, s: scale };
+    };
+
+    // Outer shockwave ring when a note plays
+    if (pulse > 0.02) {
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = pulse * 0.55;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * (1.15 + (1 - pulse) * 0.45), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Wireframe meridian & latitude rings
+    ctx.lineWidth = 1;
+    for (let m = 0; m < 4; m++) {
+      const a = (m * Math.PI) / 4;
+      ctx.strokeStyle = m === 0 ? accent : faint;
+      ctx.globalAlpha = m === 0 ? 0.55 : 0.25;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const t = (i / 40) * Math.PI * 2;
+        const px = Math.cos(t) * Math.cos(a) * R;
+        const py = Math.sin(t) * R;
+        const pz = Math.cos(t) * Math.sin(a) * R;
+        const p = project(px, py, pz);
+        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+
+    // Orbiting Ge'ez glyphs in 3D space
+    ctx.font = `600 13px "Noto Sans Ethiopic", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < ORBIT_GLYPHS.length; i++) {
+      const a = (i / ORBIT_GLYPHS.length) * Math.PI * 2;
+      const orbR = R * 1.18;
+      const p = project(Math.cos(a) * orbR, Math.sin(a * 2) * (R * 0.22), Math.sin(a) * orbR);
+      ctx.fillStyle = p.z < 0 ? accent : faint;
+      ctx.globalAlpha = p.z < 0 ? 0.95 : 0.35;
+      ctx.fillText(ORBIT_GLYPHS[i], p.x, p.y);
+    }
+
+    // Addis Ababa beacon node (9.03°N, 38.74°E)
+    const lat = (9.03 * Math.PI) / 180;
+    const lon = (38.74 * Math.PI) / 180;
+    const beacon = project(
+      Math.cos(lat) * Math.cos(lon) * R,
+      -Math.sin(lat) * R,
+      Math.cos(lat) * Math.sin(lon) * R
+    );
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(beacon.x, beacon.y, 4 + pulse * 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Live acoustic waveform at bottom of stage
+    const wy = h - 30;
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.65;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let x = 24; x <= w - 24; x += 3) {
+      const norm = (x - 24) / (w - 48);
+      const env = Math.sin(norm * Math.PI);
+      const amp = (3 + pulse * 14) * env;
+      const y = wy + Math.sin(norm * (waveFreq / 28) + phase) * amp;
+      x === 24 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  };
+
+  const loop = () => {
+    if (!running) return;
+    draw();
+    requestAnimationFrame(loop);
+  };
+  const start = () => {
+    if (running || !visible || document.hidden) return;
+    running = true;
+    requestAnimationFrame(loop);
+  };
+  const stop = () => { running = false; };
+
+  draw();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(canvas);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  document.addEventListener("themechange", draw);
+  start();
 }
 
 function setupFidelField() {
@@ -592,7 +907,7 @@ function setupFidelField() {
 
   const base = document.createElement("canvas");
   const bctx = base.getContext("2d");
-  let w = 0, h = 0, dpr = 1, cell = 26, cols = 0, rows = 0;
+  let w = 0, h = 0, dpr = 1, cell = 28, cols = 0, rows = 0;
   let chars, energy;
   let colors = {};
   let pointer = { x: -1e4, y: -1e4, on: false };
@@ -604,7 +919,7 @@ function setupFidelField() {
     colors.hot = s.getPropertyValue("--accent").trim();
   };
 
-  const font = () => `${Math.round(cell * 0.56)}px "Noto Sans Ethiopic", "Nyala", sans-serif`;
+  const font = () => `${Math.round(cell * 0.54)}px "Noto Sans Ethiopic", "Nyala", sans-serif`;
 
   const drawBase = () => {
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -613,7 +928,7 @@ function setupFidelField() {
     bctx.textAlign = "center";
     bctx.textBaseline = "middle";
     bctx.fillStyle = colors.base;
-    bctx.globalAlpha = 0.42;
+    bctx.globalAlpha = 0.36;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         bctx.fillText(GLYPHS[chars[r * cols + c]], c * cell + cell / 2, r * cell + cell / 2);
@@ -626,7 +941,7 @@ function setupFidelField() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     w = hero.clientWidth;
     h = hero.clientHeight;
-    cell = w < 700 ? 30 : 26;
+    cell = w >= 2000 ? 34 : w < 700 ? 32 : 28;
     cols = Math.ceil(w / cell);
     rows = Math.ceil(h / cell);
     [canvas, base].forEach((c) => { c.width = w * dpr; c.height = h * dpr; });
@@ -643,7 +958,7 @@ function setupFidelField() {
     if (!energy) return;
 
     if (pointer.on) {
-      const R = 150;
+      const R = 140;
       const c0 = Math.max(0, Math.floor((pointer.x - R) / cell));
       const c1 = Math.min(cols - 1, Math.floor((pointer.x + R) / cell));
       const r0 = Math.max(0, Math.floor((pointer.y - R) / cell));
@@ -657,10 +972,11 @@ function setupFidelField() {
           }
         }
       }
+      pointer.on = false;
     }
 
-    if (!REDUCED && Math.random() < 0.18) {
-      energy[Math.floor(Math.random() * energy.length)] = 0.55 + Math.random() * 0.45;
+    if (!REDUCED && Math.random() < 0.14) {
+      energy[Math.floor(Math.random() * energy.length)] = 0.5 + Math.random() * 0.45;
     }
 
     ctx.font = font();
@@ -674,11 +990,11 @@ function setupFidelField() {
       const r = (i / cols) | 0;
       const x = c * cell;
       const y = r * cell;
-      if (Math.random() < e * 0.12) chars[i] = Math.floor(Math.random() * GLYPHS.length);
+      if (Math.random() < e * 0.09) chars[i] = Math.floor(Math.random() * GLYPHS.length);
       ctx.clearRect(x, y, cell, cell);
-      ctx.globalAlpha = Math.min(1, e * 1.1);
+      ctx.globalAlpha = Math.min(1, e * 1.05);
       ctx.fillText(GLYPHS[chars[i]], x + cell / 2, y + cell / 2);
-      energy[i] = e * 0.93;
+      energy[i] = e * 0.92;
     }
     ctx.globalAlpha = 1;
   };
@@ -700,14 +1016,20 @@ function setupFidelField() {
   if (document.fonts) document.fonts.load(font()).then(() => { drawBase(); frame(); }).catch(() => {});
 
   hero.addEventListener("pointermove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top, on: true };
-  });
-  hero.addEventListener("pointerleave", () => { pointer.on = false; });
+    pointer.x = e.clientX;
+    pointer.y = e.clientY + scrollY;
+    pointer.on = true;
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => { pointer.on = false; }, { passive: true });
 
-  let t;
-  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(resize, 200); });
+  onResizeFrame(resize);
   document.addEventListener("themechange", () => { readColors(); drawBase(); frame(); });
+  document.addEventListener("fidelpulse", () => {
+    if (!energy) return;
+    for (let k = 0; k < 28; k++) {
+      energy[Math.floor(Math.random() * energy.length)] = 0.75 + Math.random() * 0.25;
+    }
+  });
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -717,7 +1039,7 @@ function setupFidelField() {
 }
 
 /* ==========================================================================
-   Reveal, manifesto, marquee, tiles
+   Reveal & Word-Scrubbed Manifesto
    ========================================================================== */
 function setupReveal() {
   const els = $$(".reveal");
@@ -731,104 +1053,85 @@ function setupReveal() {
       entry.target.classList.add("visible");
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px" });
   els.forEach((el) => io.observe(el));
 }
 
-function setupManifesto() {
-  const el = $("[data-scrub]");
-  if (!el) return;
+function setupAboutBlueprint() {
+  const layers = $$(".arch-layer[data-layer]");
+  const tag = $("#arch-tag");
+  const title = $("#arch-title");
+  const desc = $("#arch-desc");
+  const code = $("#arch-code");
+  const projBtn = $("#arch-project");
+  if (!layers.length || !tag) return;
 
-  const words = [];
-  const wrap = (node) => {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-          const span = document.createElement("span");
-          span.className = "w";
-          span.textContent = part;
-          frag.appendChild(span);
-          words.push(span);
-        });
-        child.replaceWith(frag);
-      } else if (child.nodeType === Node.ELEMENT_NODE) {
-        wrap(child);
-      }
-    });
-  };
-  wrap(el);
-  const highlights = $$(".hl", el);
-
-  if (REDUCED) {
-    words.forEach((w) => w.classList.add("on"));
-    highlights.forEach((h) => h.classList.add("on"));
-    return;
-  }
-
-  let raf = null;
-  const update = () => {
-    raf = null;
-    const rect = el.getBoundingClientRect();
-    const p = clamp((innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.3), 0, 1);
-    const n = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle("on", i < n));
-    highlights.forEach((h) => h.classList.toggle("on", $$(".w", h).every((w) => w.classList.contains("on"))));
-  };
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  update();
-}
-
-function setupMarquee() {
-  const tracks = $$("[data-marquee]");
-  if (!tracks.length || REDUCED) return;
-
-  const state = tracks.map((track) => ({ track, x: 0, dir: track.hasAttribute("data-reverse") ? 1 : -1 }));
-  let lastY = scrollY;
-  let velocity = 0;
-  let visible = false;
-  let scrollDir = 1;
-
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($(".bands"));
-
-  const loop = () => {
-    const y = scrollY;
-    const dy = y - lastY;
-    lastY = y;
-    if (dy !== 0) scrollDir = dy > 0 ? 1 : -1;
-    velocity += (Math.abs(dy) - velocity) * 0.1;
-
-    if (visible) {
-      state.forEach((s) => {
-        const half = s.track.scrollWidth / 2;
-        s.x += s.dir * scrollDir * (0.6 + velocity * 0.35);
-        if (s.x <= -half) s.x += half;
-        if (s.x > 0) s.x -= half;
-        s.track.style.transform = `translate3d(${s.x}px, 0, 0)`;
-      });
+  const DATA = [
+    {
+      tag: "LAYER 01 · CLIENT & RUNTIME",
+      title: "Zero-bloat interfaces that work even offline.",
+      desc: "From sub-100ms Service Worker PWAs to Manifest V3 browser extensions with 100% local on-device storage.",
+      code: "cache.match(req) → LocalStorage → <100ms render",
+      projLabel: "Sit with Him ↗",
+      slug: "sit-with-him"
+    },
+    {
+      tag: "LAYER 02 · APIS & DETERMINISTIC MATH",
+      title: "APIs where the server owns the truth.",
+      desc: "Express & Node services with integer minor-unit arithmetic, largest-remainder rounding, and rate-limited endpoints.",
+      code: "splitMinorUnits(totalCents, shares) → exact sum",
+      projLabel: "TabSplit ↗",
+      slug: "tabsplit"
+    },
+    {
+      tag: "LAYER 03 · GROUNDED AI WORKFLOWS",
+      title: "AI that reads and patches — verified by code.",
+      desc: "Gemini Vision receipt extraction and automated axe-core WCAG 2.2 source-code tracing with deterministic patch verification.",
+      code: "scan(url) → traceAST() → patch() → reVerify()",
+      projLabel: "AccessPilot ↗",
+      slug: "accesspilot"
+    },
+    {
+      tag: "LAYER 04 · DATA, AUTH & OPERATIONS",
+      title: "Structured Postgres with Row-Level Security.",
+      desc: "Supabase & PostgreSQL schemas powering Telegram field-sales bots, manager financial approvals, and guest share links.",
+      code: "RLS policy → Telegram webhook → admin reconcile",
+      projLabel: "Zebo Operations ↗",
+      slug: "zebo"
     }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
+  ];
 
-function setupTiles() {
-  if (!FINE_POINTER) return;
-  $$(".tile").forEach((tile) => {
-    tile.addEventListener("pointermove", (e) => {
-      const r = tile.getBoundingClientRect();
-      tile.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      tile.style.setProperty("--my", `${e.clientY - r.top}px`);
+  layers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.layer);
+      const d = DATA[idx];
+      if (!d) return;
+      layers.forEach((l, i) => {
+        const on = i === idx;
+        l.classList.toggle("is-active", on);
+        l.setAttribute("aria-selected", String(on));
+      });
+      tag.textContent = d.tag;
+      title.textContent = d.title;
+      desc.textContent = d.desc;
+      code.textContent = d.code;
+      projBtn.textContent = d.projLabel;
+      projBtn.dataset.openCase = d.slug;
+      sfx.tick(480 + idx * 70);
     });
+  });
+
+  projBtn.addEventListener("click", () => {
+    sfx.chime();
+    openCase(projBtn.dataset.openCase, { trigger: projBtn });
   });
 }
 
 /* ==========================================================================
-   Clocks (Gregorian EAT, Ethiopian clock, Ethiopian calendar)
+   Clocks & Addis Horology Dial
    ========================================================================== */
 function setupClocks() {
+  const arc = $("#dial-arc");
   const update = () => {
     const t = addisNow();
     $$("[data-clock='gc']").forEach((el) => { el.textContent = t.gc; });
@@ -836,95 +1139,18 @@ function setupClocks() {
     $$("[data-clock='ec-date']").forEach((el) => { el.textContent = t.ecDate; });
     $$("[data-clock='ec-date-am']").forEach((el) => { el.textContent = t.ecDateAm; });
     $$("[data-clock='ec-year']").forEach((el) => { el.textContent = t.ec.year; });
+    if (arc) {
+      const dayOfYear = (t.ec.month - 1) * 30 + t.ec.day;
+      const pct = clamp(dayOfYear / 365, 0, 1);
+      arc.style.strokeDashoffset = (326.7 * (1 - pct)).toFixed(1);
+    }
   };
   update();
-  setInterval(update, 10000);
+  setInterval(update, 15000);
 }
 
 /* ==========================================================================
-   Live GitHub tile
-   ========================================================================== */
-function setupGitHub() {
-  const tile = $(".tile-github");
-  if (!tile) return;
-  const reposEl = $("[data-gh='repos']", tile);
-  const followersEl = $("[data-gh='followers']", tile);
-  const list = $("[data-gh='list']", tile);
-
-  const countUp = (el, value) => {
-    if (REDUCED) { el.textContent = value; return; }
-    const start = performance.now();
-    const step = (now) => {
-      const p = clamp((now - start) / 1200, 0, 1);
-      el.textContent = Math.round(value * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
-  const ago = (iso) => {
-    const diff = (new Date(iso) - Date.now()) / 1000;
-    const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
-    const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto", style: "short" });
-    for (const [unit, sec] of units) {
-      if (Math.abs(diff) >= sec) return rtf.format(Math.round(diff / sec), unit);
-    }
-    return "just now";
-  };
-
-  const render = (data) => {
-    countUp(reposEl, data.user.public_repos);
-    countUp(followersEl, data.user.followers);
-    list.innerHTML = "";
-    data.repos.slice(0, 3).forEach((repo) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = repo.html_url;
-      a.target = "_blank";
-      a.rel = "noreferrer";
-      a.textContent = repo.name;
-      const span = document.createElement("span");
-      span.textContent = ago(repo.pushed_at);
-      li.append(a, span);
-      list.appendChild(li);
-    });
-  };
-
-  const fail = () => {
-    reposEl.textContent = "—";
-    followersEl.textContent = "—";
-    list.innerHTML = '<li class="gh-empty">GitHub is resting. Visit the profile instead.</li>';
-  };
-
-  const load = async () => {
-    try {
-      const cached = JSON.parse(sessionStorage.getItem("gh-cache") || "null");
-      if (cached && Date.now() - cached.t < 10 * 60 * 1000) { render(cached); return; }
-    } catch (e) { /* ignore */ }
-    try {
-      const [u, r] = await Promise.all([
-        fetch("https://api.github.com/users/DagmTesfu"),
-        fetch("https://api.github.com/users/DagmTesfu/repos?sort=pushed&per_page=5")
-      ]);
-      if (!u.ok || !r.ok) throw new Error("GitHub API");
-      const data = { user: await u.json(), repos: await r.json(), t: Date.now() };
-      try { sessionStorage.setItem("gh-cache", JSON.stringify({ user: { public_repos: data.user.public_repos, followers: data.user.followers }, repos: data.repos.slice(0, 3).map((x) => ({ name: x.name, html_url: x.html_url, pushed_at: x.pushed_at })), t: data.t })); } catch (e) { /* ignore */ }
-      render(data);
-    } catch (e) {
-      fail();
-    }
-  };
-
-  const io = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    io.disconnect();
-    load();
-  }, { rootMargin: "300px" });
-  io.observe(tile);
-}
-
-/* ==========================================================================
-   Projects — stacked cards
+   Projects — Stacked 3D Cards + Full-Screen Case Study
    ========================================================================== */
 function deviceMarkup(p, { gallery = false } = {}) {
   const imgs = (cls = "") => p.shots.map((s, i) =>
@@ -958,7 +1184,7 @@ function renderProjects() {
     const caption = p.frame !== "wide" ? `<span class="stage-caption" aria-hidden="true"><b>01</b> ${esc(p.shots[0].cap)}</span>` : "";
 
     return `
-      <article class="pcard" id="project-${p.slug}" data-slug="${p.slug}" data-cursor="Open case" style="--i:${i}; --p:${p.color}; --card:${p.card}">
+      <article class="pcard" id="project-${p.slug}" data-slug="${p.slug}" style="--i:${i}; --p:${p.color}; --card:${p.card}">
         <div class="pcard-info">
           <div class="pcard-top">
             <span><b>${num}</b> / ${total} — ${esc(p.type)}</span>
@@ -986,37 +1212,16 @@ function renderProjects() {
 function setupProjectCards() {
   const cards = $$(".pcard");
   if (!cards.length) return;
-  const desktop = window.matchMedia("(min-width: 761px)");
+  const desktop = window.matchMedia("(min-width: 981px) and (min-height: 701px)");
 
-  // Open case study from card click (ignoring inner links)
   cards.forEach((card) => {
     card.addEventListener("click", (e) => {
       const opener = e.target.closest("[data-open-case]");
       if (opener) { openCase(opener.dataset.openCase, { trigger: opener }); return; }
       if (e.target.closest("a, button, .plink")) return;
-      if (!desktop.matches) return;
       openCase(card.dataset.slug, { trigger: $("[data-open-case]", card) });
     });
 
-    // 3D tilt + glare
-    if (FINE_POINTER && !REDUCED) {
-      const device = $(".stage-device", card);
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        device.style.setProperty("--ry", `${(px - 0.5) * 22}deg`);
-        device.style.setProperty("--rx", `${(0.5 - py) * 12}deg`);
-        device.style.setProperty("--glare", `${(px - 0.5) * 160}%`);
-      });
-      card.addEventListener("pointerleave", () => {
-        device.style.removeProperty("--ry");
-        device.style.removeProperty("--rx");
-        device.style.removeProperty("--glare");
-      });
-    }
-
-    // Auto-cycling screenshots while visible
     const imgs = $$(".screen img, .browser-body img", card);
     if (imgs.length > 1 && !REDUCED) {
       const dots = $$(".stage-dots i", card);
@@ -1037,32 +1242,53 @@ function setupProjectCards() {
     }
   });
 
-  // Stacking: scale + dim cards as the next one slides over
-  let raf = null;
-  const update = () => {
-    raf = null;
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next || !desktop.matches || REDUCED) {
+  const stackEl = $("#project-stack");
+  let stackActive = true;
+  let metrics = [];
+
+  if (stackEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => { stackActive = entry.isIntersecting; }, { rootMargin: "200px" }).observe(stackEl);
+  }
+
+  const measureCards = () => {
+    if (!desktop.matches || REDUCED) {
+      cards.forEach((card) => {
         card.style.transform = "";
         card.style.setProperty("--dim", 0);
-        return;
-      }
-      const stickyTop = parseFloat(getComputedStyle(card).top) || 0;
-      const h = card.offsetHeight;
-      const nextTop = next.getBoundingClientRect().top;
-      const p = clamp((stickyTop + h - nextTop) / h, 0, 1);
-      card.style.transform = `scale(${1 - p * 0.07})`;
-      card.style.setProperty("--dim", (p * 0.55).toFixed(3));
-    });
+      });
+      metrics = [];
+      return;
+    }
+    cards.forEach((card) => { card.style.transform = ""; });
+    metrics = cards.map((card) => ({
+      stickyTop: parseFloat(getComputedStyle(card).top) || 0,
+      height: card.offsetHeight
+    }));
   };
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  addEventListener("resize", update);
-  update();
+
+  const updateStack = () => {
+    if (!desktop.matches || REDUCED || !stackActive || !metrics.length) return;
+    for (let i = 0; i < cards.length - 1; i++) {
+      const card = cards[i];
+      const next = cards[i + 1];
+      const m = metrics[i];
+      const nextTop = next.getBoundingClientRect().top;
+      const p = clamp((m.stickyTop + m.height - nextTop) / m.height, 0, 1);
+      const scale = 1 - p * 0.04;
+      card.style.transform = p > 0.005 ? `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)` : "";
+      card.style.setProperty("--dim", (p * 0.28).toFixed(3));
+    }
+  };
+
+  onResizeFrame(() => { measureCards(); updateStack(); });
+  onScrollFrame(updateStack);
+  desktop.addEventListener("change", () => { measureCards(); updateStack(); });
+  measureCards();
+  updateStack();
 }
 
 /* ==========================================================================
-   Case study overlay with hash routing (#/work/<slug>)
+   Case Study Overlay (#/work/<slug>)
    ========================================================================== */
 let caseState = { open: false, slug: null, pushed: false, trigger: null };
 
@@ -1112,7 +1338,7 @@ function caseMarkup(p) {
         <h3><b lang="am">፫</b>Built with</h3>
         <div class="case-stack">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       </section>
-      <button class="case-next" type="button" data-next="${next.slug}" style="--next:${next.color}" data-cursor="Next">
+      <button class="case-next" type="button" data-next="${next.slug}" style="--next:${next.color}">
         <small>Next project — ${pad(PROJECTS.indexOf(next) + 1)}</small>
         <strong>${esc(next.shortTitle || next.title)} <i aria-hidden="true">→</i></strong>
       </button>
@@ -1157,7 +1383,7 @@ function openCase(slug, { trigger = null, push = true, replace = false } = {}) {
 
   caseState.open = true;
   caseState.slug = slug;
-  setTimeout(() => { const t = $("#case-title"); if (t) t.focus({ preventScroll: true }); }, wasOpen ? 100 : 500);
+  setTimeout(() => { const t = $("#case-title"); if (t) t.focus({ preventScroll: true }); }, wasOpen ? 100 : 400);
 }
 
 function closeCase({ fromHistory = false } = {}) {
@@ -1168,7 +1394,7 @@ function closeCase({ fromHistory = false } = {}) {
   ["main", ".site-header", ".footer"].forEach((s) => { const n = $(s); if (n) n.inert = false; });
   document.body.classList.remove("no-scroll");
 
-  setTimeout(() => { if (!caseState.open) el.hidden = true; }, REDUCED ? 0 : 900);
+  setTimeout(() => { if (!caseState.open) el.hidden = true; }, REDUCED ? 0 : 750);
 
   if (!fromHistory) {
     if (caseState.pushed) history.back();
@@ -1232,61 +1458,7 @@ function setupCaseStudy() {
 }
 
 /* ==========================================================================
-   Process — vertical scroll drives horizontal track
-   ========================================================================== */
-function setupProcess() {
-  const section = $(".process");
-  if (!section) return;
-  const track = $(".process-track", section);
-  const steps = $$(".pstep:not(.pstep-intro)", section);
-  const bar = $(".process-bar", section);
-  const count = $(".process-count b", section);
-  const mobile = window.matchMedia("(max-width: 760px)");
-  let distance = 0;
-
-  const measure = () => {
-    if (mobile.matches) {
-      section.style.height = "";
-      track.style.removeProperty("--tx");
-      steps.forEach((s) => s.classList.add("seen"));
-      return;
-    }
-    distance = Math.max(0, track.scrollWidth - innerWidth);
-    section.style.height = `${distance + innerHeight}px`;
-    update();
-  };
-
-  let raf = null;
-  const update = () => {
-    raf = null;
-    if (mobile.matches) return;
-    const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - innerHeight;
-    const p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
-    track.style.setProperty("--tx", `${(-distance * p).toFixed(1)}px`);
-    bar.style.setProperty("--pp", p.toFixed(4));
-
-    let active = -1;
-    steps.forEach((s, i) => {
-      const r = s.getBoundingClientRect();
-      if (r.left < innerWidth * 0.62) active = i;
-    });
-    steps.forEach((s, i) => {
-      s.classList.toggle("active", i === active);
-      if (i <= active) s.classList.add("seen");
-    });
-    count.textContent = pad(active + 1);
-  };
-
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  addEventListener("resize", measure);
-  mobile.addEventListener("change", measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-  measure();
-}
-
-/* ==========================================================================
-   Toolkit keyboard
+   Toolkit — Mechanical Keyboard
    ========================================================================== */
 function renderKeyboard() {
   const keys = $("#kb-keys");
@@ -1318,19 +1490,23 @@ function setupKeyboard() {
   const keys = $$(".key[data-cat]", section);
   const leds = $$(".kb-leds i", section);
 
+  const press = (key, sound = true) => {
+    key.classList.add("pressed");
+    if (sound) sfx.key(150 + (key.dataset.key.charCodeAt(0) % 70));
+    setTimeout(() => key.classList.remove("pressed"), 240);
+  };
+
+  keys.forEach((k) => k.addEventListener("click", () => press(k, true)));
+
   legend.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-filter]");
     if (!btn) return;
     const f = btn.dataset.filter;
     $$("button", legend).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     keys.forEach((k) => k.classList.toggle("dim", f !== "all" && k.dataset.cat !== f));
-    keys.filter((k) => f === "all" || k.dataset.cat === f).forEach((k, i) => setTimeout(() => press(k), i * 40));
+    sfx.tick(500);
+    keys.filter((k) => f === "all" || k.dataset.cat === f).forEach((k, i) => setTimeout(() => press(k, false), i * 35));
   });
-
-  const press = (key) => {
-    key.classList.add("pressed");
-    setTimeout(() => key.classList.remove("pressed"), 260);
-  };
 
   let inView = false;
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.3 }).observe(section);
@@ -1347,7 +1523,7 @@ function setupKeyboard() {
 }
 
 /* ==========================================================================
-   Terminal
+   Interactive Zsh Shell
    ========================================================================== */
 function setupTerminal() {
   const body = $("#term-body");
@@ -1370,24 +1546,24 @@ function setupTerminal() {
   const commands = {
     help: () => print(
 `<span class="t-bold">Available commands</span>
-  <span class="t-lime">whoami</span>        who is this guy
-  <span class="t-lime">about</span>         the longer version
-  <span class="t-lime">projects</span>      list selected work  <span class="t-dim">(alias: ls)</span>
-  <span class="t-lime">open</span> <span class="t-iris">&lt;name&gt;</span>   open a case study, e.g. <span class="t-dim">open tabsplit</span>
-  <span class="t-lime">skills</span>        the toolkit
-  <span class="t-lime">contact</span>       ways to reach me
-  <span class="t-lime">email</span>         copy my email address
-  <span class="t-lime">resume</span>        download my CV
-  <span class="t-lime">date</span>          time in Addis — both calendars
-  <span class="t-lime">theme</span>         toggle light / dark
-  <span class="t-lime">clear</span>         clean the screen
+  <span class="t-gold">whoami</span>        who is this guy
+  <span class="t-gold">about</span>         the longer version
+  <span class="t-gold">projects</span>      list selected work  <span class="t-dim">(alias: ls)</span>
+  <span class="t-gold">open</span> <span class="t-indigo">&lt;name&gt;</span>   open a case study, e.g. <span class="t-dim">open tabsplit</span>
+  <span class="t-gold">skills</span>        the toolkit
+  <span class="t-gold">contact</span>       ways to reach me
+  <span class="t-gold">email</span>         copy my email address
+  <span class="t-gold">resume</span>        open my CV in a new tab
+  <span class="t-gold">date</span>          time in Addis — both calendars
+  <span class="t-gold">theme</span>         toggle light / dark
+  <span class="t-gold">clear</span>         clean the screen
   <span class="t-dim">…and a few hidden ones. Try being polite in Amharic.</span>`),
 
     whoami: () => print(
 `<span class="t-bold">Dagmawi Tesfu</span> <span class="t-dim">(ዳግማዊ ተስፉ)</span>
 Software Engineer · Addis Ababa, Ethiopia
 CS student building full-stack products & AI-powered developer tools.
-<span class="t-teal">status:</span> open to opportunities`),
+<span class="t-jade">status:</span> open to opportunities`),
 
     about: () => print(
 `I am a Computer Science student and software engineer from Ethiopia. I specialize in building full-stack applications and AI-powered developer workflows that turn complex problems into reliable products.
@@ -1397,38 +1573,38 @@ My work spans end-to-end engineering: intuitive interfaces, resilient APIs, stru
     projects: () => {
       print(PROJECTS.map((p, i) =>
         `<span class="t-dim">${pad(i + 1)}</span>  <button type="button" class="t-link" data-open-case="${p.slug}">${esc(p.shortTitle || p.title)}</button>  <span class="t-dim">— ${esc(p.type)}</span>`
-      ).join("\n") + `\n<span class="t-dim">Click a name, or type</span> <span class="t-lime">open &lt;name&gt;</span>`);
+      ).join("\n") + `\n<span class="t-dim">Click a name, or type</span> <span class="t-gold">open &lt;name&gt;</span>`);
     },
 
     open: (args) => {
       const q = args.join(" ").toLowerCase().trim();
-      if (!q) { print(`<span class="t-pink">usage:</span> open &lt;name&gt;  — try <span class="t-lime">open unsub</span>`); return; }
+      if (!q) { print(`<span class="t-rose">usage:</span> open &lt;name&gt;  — try <span class="t-gold">open unsub</span>`); return; }
       const p = PROJECTS.find((x) => x.slug.includes(q.replace(/\s+/g, "-")) || x.title.toLowerCase().includes(q) || (x.shortTitle || "").toLowerCase().includes(q));
-      if (!p) { print(`<span class="t-pink">open:</span> no project matching "${esc(q)}"`); return; }
-      print(`<span class="t-teal">→</span> opening ${esc(p.title)}…`);
-      setTimeout(() => openCase(p.slug, { trigger: input }), 350);
+      if (!p) { print(`<span class="t-rose">open:</span> no project matching "${esc(q)}"`); return; }
+      print(`<span class="t-jade">→</span> opening ${esc(p.title)}…`);
+      setTimeout(() => openCase(p.slug, { trigger: input }), 300);
     },
 
     skills: () => print(SKILLS.map(([cat, items]) =>
-      `<span class="t-lime">${SKILL_CATS[cat].label.padEnd(12)}</span>${esc(items.join(", "))}`
+      `<span class="t-gold">${SKILL_CATS[cat].label.padEnd(12)}</span>${esc(items.join(", "))}`
     ).join("\n")),
 
     contact: () => print(
-`<span class="t-lime">email</span>     <a href="mailto:${EMAIL}">${EMAIL}</a>
-<span class="t-lime">github</span>    <a href="${GITHUB}" target="_blank" rel="noreferrer">github.com/DagmTesfu</a>
-<span class="t-lime">linkedin</span>  <a href="${LINKEDIN}" target="_blank" rel="noreferrer">linkedin.com/in/dagmawi-tesfu</a>`),
+`<span class="t-gold">email</span>     <a href="mailto:${EMAIL}">${EMAIL}</a>
+<span class="t-gold">github</span>    <a href="${GITHUB}" target="_blank" rel="noreferrer">github.com/DagmTesfu</a>
+<span class="t-gold">linkedin</span>  <a href="${LINKEDIN}" target="_blank" rel="noreferrer">linkedin.com/in/dagmawi-tesfu</a>`),
 
-    email: async () => { await copyEmail(); print(`<span class="t-teal">✓</span> ${EMAIL} copied to clipboard`); },
-    resume: () => { downloadResume(); print(`<span class="t-teal">↓</span> downloading Dagmawi_Tesfu_Resume.pdf`); },
+    email: async () => { await copyEmail(); print(`<span class="t-jade">✓</span> ${EMAIL} copied to clipboard`); },
+    resume: () => { openResume(); print(`<span class="t-jade">↗</span> opening Dagmawi_Tesfu_Resume.pdf in new tab`); },
     github: () => { window.open(GITHUB, "_blank", "noopener"); print("opening GitHub…"); },
     linkedin: () => { window.open(LINKEDIN, "_blank", "noopener"); print("opening LinkedIn…"); },
 
     date: () => {
       const t = addisNow();
       print(
-`<span class="t-lime">Gregorian</span>   ${t.gcDate}  ${t.gc} EAT (UTC+3)
-<span class="t-iris">Ethiopian</span>   ${t.ecDate}  <span class="t-dim">·</span> <span lang="am">${t.ecDateAm}</span>
-<span class="t-teal">Local clock</span> ${t.et}  <span class="t-dim">(the Ethiopian day starts counting at sunrise)</span>`);
+`<span class="t-gold">Gregorian</span>   ${t.gcDate}  ${t.gc} EAT (UTC+3)
+<span class="t-indigo">Ethiopian</span>   ${t.ecDate}  <span class="t-dim">·</span> <span lang="am">${t.ecDateAm}</span>
+<span class="t-jade">Local clock</span> ${t.et}  <span class="t-dim">(the Ethiopian day starts counting at sunrise)</span>`);
     },
 
     theme: (args) => {
@@ -1443,27 +1619,27 @@ My work spans end-to-end engineering: intuitive interfaces, resilient APIs, stru
     echo: (args) => print(esc(args.join(" "))),
     history: () => print(history.map((h, i) => `<span class="t-dim">${String(i + 1).padStart(3)}</span>  ${esc(h)}`).join("\n") || "no history yet"),
 
-    selam: () => print(`<span class="t-lime" lang="am">ሰላም!</span> Selam — "hello" and "peace" in Amharic. Welcome.`),
-    coffee: () => print(`<span class="t-iris">☕ ቡና</span> Buna is ready. Ethiopia shares coffee three rounds at a time — abol, tona, baraka. Let's build something.`),
+    selam: () => print(`<span class="t-gold" lang="am">ሰላም!</span> Selam — "hello" and "peace" in Amharic. Welcome.`),
+    coffee: () => print(`<span class="t-indigo">☕ ቡና</span> Buna is ready. Ethiopia shares coffee three rounds at a time — abol, tona, baraka. Let's build something.`),
     exit: () => print("There is no exit. Only shipping."),
 
     sudo: (args) => {
       if (args.join(" ") === "hire-me" || args.join(" ") === "hire me") {
         print(`<span class="t-dim">[sudo] password for recruiter: ********</span>`);
-        setTimeout(() => print(`<span class="t-lime">✓ access granted.</span> Preparing a warm introduction…`), 500);
+        setTimeout(() => print(`<span class="t-gold">✓ access granted.</span> Preparing a warm introduction…`), 450);
         setTimeout(() => {
-          print(`<span class="t-teal">→</span> taking you to the boarding pass. Message pre-filled.`);
+          print(`<span class="t-jade">→</span> scrolling to contact. Message pre-filled.`);
           const msg = $("#message");
           if (msg && !msg.value) {
             msg.value = "Hi Dagmawi — I found you through your portfolio and I'd love to talk about a role.";
             msg.dispatchEvent(new Event("input"));
           }
           $("#contact").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
-          setTimeout(() => $("#name").focus({ preventScroll: true }), 900);
-        }, 1200);
+          setTimeout(() => $("#name").focus({ preventScroll: true }), 800);
+        }, 1050);
         return;
       }
-      print(`<span class="t-pink">nice try.</span> this incident will be reported to… nobody. try <span class="t-lime">sudo hire-me</span>`);
+      print(`<span class="t-rose">nice try.</span> try <span class="t-gold">sudo hire-me</span>`);
     }
   };
   commands.ls = commands.projects;
@@ -1481,7 +1657,7 @@ My work spans end-to-end engineering: intuitive interfaces, resilient APIs, stru
     const [name, ...args] = cmd.split(/\s+/);
     const fn = commands[name.toLowerCase()];
     if (fn) fn(args);
-    else print(`<span class="t-pink">zsh: command not found:</span> ${esc(name)}. Type <span class="t-lime">help</span>.`);
+    else print(`<span class="t-rose">zsh: command not found:</span> ${esc(name)}. Type <span class="t-gold">help</span>.`);
   };
 
   form.addEventListener("submit", (e) => {
@@ -1524,32 +1700,31 @@ My work spans end-to-end engineering: intuitive interfaces, resilient APIs, stru
     });
   });
 
-  // Boot sequence when first seen
   const boot = () => {
     print(`<span class="t-dim">Last login: ${addisNow().ecDate} on ttys019</span>`);
-    print(`<span class="t-lime">dagmawi.sh</span> v2019.13 <span class="t-dim">— Ethiopian calendar edition</span>`);
-    print(`Type <span class="t-lime">help</span> to see what I can do.\n`);
+    print(`<span class="t-gold">dagmawi.sh</span> v2019.13 <span class="t-dim">— Ethiopian calendar edition</span>`);
+    print(`Type <span class="t-gold">help</span> to see what I can do.\n`);
     if (REDUCED) { run("whoami"); return; }
     const demo = "whoami";
     let i = 0;
     const type = () => {
       input.value = demo.slice(0, ++i);
-      if (i < demo.length) setTimeout(type, 90);
-      else setTimeout(() => { run(demo); input.value = ""; }, 300);
+      if (i < demo.length) setTimeout(type, 80);
+      else setTimeout(() => { run(demo); input.value = ""; }, 260);
     };
-    setTimeout(type, 500);
+    setTimeout(type, 400);
   };
 
   const io = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     io.disconnect();
     boot();
-  }, { threshold: 0.4 });
+  }, { threshold: 0.35 });
   io.observe($("#term"));
 }
 
 /* ==========================================================================
-   Contact — boarding pass
+   Contact Form — ADD → YOU Boarding Pass Ticket
    ========================================================================== */
 function setupContact() {
   const form = $("#contact-form");
@@ -1562,13 +1737,16 @@ function setupContact() {
   const nameIn = $("#name");
   const emailIn = $("#email");
   const to = $("#ticket-to");
+  const passenger = $("#ticket-passenger");
   const plane = $(".route-line", form);
 
   const progress = () => {
-    const filled = [nameIn.value.trim(), emailIn.validity.valid && emailIn.value, message.value.trim()].filter(Boolean).length;
-    plane.style.setProperty("--plane", `${6 + filled * 28}%`);
-    const code = nameIn.value.replace(/[^a-z]/gi, "").slice(0, 3).toUpperCase();
-    to.textContent = code.length >= 2 ? code : "YOU";
+    const cleanName = nameIn.value.trim();
+    const filled = [cleanName, emailIn.validity.valid && emailIn.value, message.value.trim()].filter(Boolean).length;
+    if (plane) plane.style.setProperty("--plane", `${6 + filled * 28}%`);
+    const code = cleanName.replace(/[^a-z]/gi, "").slice(0, 3).toUpperCase();
+    if (to) to.textContent = code.length >= 2 ? code : "YOU";
+    if (passenger) passenger.textContent = cleanName || "Your team";
     counter.textContent = `${message.value.length} / ${message.getAttribute("maxlength")}`;
   };
   [nameIn, emailIn, message].forEach((el) => el.addEventListener("input", progress));
@@ -1583,17 +1761,18 @@ function setupContact() {
     try {
       const res = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("Form submission failed");
-      plane.style.setProperty("--plane", "100%");
+      if (plane) plane.style.setProperty("--plane", "100%");
       form.classList.add("sent");
+      sfx.chime();
       status.textContent = "Message sent. Thank you for reaching out.";
       label.textContent = "Sent ✓";
-      toast("✓ Message sent — talk soon");
+      toast("✓ Boarding pass sent — talk soon");
       setTimeout(() => {
         form.reset();
         form.classList.remove("sent");
         label.textContent = "Send message";
         progress();
-      }, 4500);
+      }, 4200);
     } catch (err) {
       status.textContent = "The message could not be sent. Please use the email link instead.";
       status.classList.add("error");
@@ -1608,64 +1787,8 @@ function setupCopyEmail() {
   $$("[data-copy-email]").forEach((btn) => btn.addEventListener("click", () => copyEmail(btn)));
 }
 
-function setupMagnetic() {
-  if (REDUCED || !FINE_POINTER) return;
-  $$("[data-magnetic]").forEach((el) => {
-    const s = el.classList.contains("ticket-submit") ? 0.06 : 0.28;
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * s}px, ${(e.clientY - r.top - r.height / 2) * s * 1.3}px)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-  });
-}
-
 /* ==========================================================================
-   Cursor
-   ========================================================================== */
-function setupCursor() {
-  if (!FINE_POINTER) return;
-  const cursor = $(".cursor");
-  const dot = $(".cursor-dot", cursor);
-  const ring = $(".cursor-ring", cursor);
-  const label = $(".cursor-label", cursor);
-  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-  let shown = false;
-
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    x = e.clientX;
-    y = e.clientY;
-    if (!shown) { rx = x; ry = y; shown = true; cursor.classList.remove("is-hidden"); }
-    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-  });
-
-  document.addEventListener("pointerover", (e) => {
-    const t = e.target;
-    const labelled = t.closest("[data-cursor]");
-    const field = t.closest("input, textarea");
-    const link = t.closest("a, button, label, [role='option'], .key, .tile");
-    cursor.classList.toggle("is-label", !!labelled && !field && !(link && link !== labelled && labelled.contains(link)));
-    cursor.classList.toggle("is-text", !!field);
-    cursor.classList.toggle("is-link", !!link && !field);
-    if (labelled) label.textContent = labelled.dataset.cursor;
-  });
-
-  document.addEventListener("pointerleave", () => cursor.classList.add("is-hidden"));
-  document.addEventListener("pointerenter", () => cursor.classList.remove("is-hidden"));
-
-  const loop = () => {
-    rx += (x - rx) * 0.18;
-    ry += (y - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    requestAnimationFrame(loop);
-  };
-  cursor.classList.add("is-hidden");
-  requestAnimationFrame(loop);
-}
-
-/* ==========================================================================
-   Command palette (Ctrl/⌘ + K, or /)
+   Command Palette (Ctrl/⌘ + K, or /)
    ========================================================================== */
 function setupPalette() {
   const dialog = $("#palette");
@@ -1679,7 +1802,7 @@ function setupPalette() {
 
   const go = (sel) => () => {
     if (caseState.open) closeCase();
-    setTimeout(() => $(sel).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }), caseState.open ? 400 : 0);
+    setTimeout(() => $(sel).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }), caseState.open ? 350 : 0);
   };
   const open = (url) => () => window.open(url, "_blank", "noopener");
 
@@ -1687,14 +1810,13 @@ function setupPalette() {
     { group: "Navigate", label: "Home", icon: "⌂", run: go("#top") },
     { group: "Navigate", label: "About", icon: GEEZ_NUM[1], run: go("#about") },
     { group: "Navigate", label: "Selected work", icon: GEEZ_NUM[2], run: go("#work") },
-    { group: "Navigate", label: "How I work", icon: GEEZ_NUM[3], run: go("#process") },
-    { group: "Navigate", label: "Toolkit", icon: GEEZ_NUM[4], run: go("#toolkit") },
-    { group: "Navigate", label: "Shell", icon: GEEZ_NUM[5], run: go("#terminal") },
-    { group: "Navigate", label: "Contact", icon: "፮", run: go("#contact") },
+    { group: "Navigate", label: "Toolkit", icon: GEEZ_NUM[3], run: go("#toolkit") },
+    { group: "Navigate", label: "Shell", icon: GEEZ_NUM[4], run: go("#terminal") },
+    { group: "Navigate", label: "Contact", icon: GEEZ_NUM[5], run: go("#contact") },
     ...PROJECTS.map((p, i) => ({ group: "Case studies", label: p.shortTitle || p.title, icon: pad(i + 1), hint: p.kind, run: () => openCase(p.slug) })),
+    { group: "Actions", label: "View resume (PDF)", icon: "↗", hint: "Opens in tab", run: openResume },
     { group: "Actions", label: "Copy email address", icon: "⧉", hint: EMAIL, run: () => copyEmail() },
     { group: "Actions", label: "Toggle light / dark theme", icon: "◐", run: () => window.toggleTheme() },
-    { group: "Actions", label: "Download resume", icon: "↓", hint: "PDF", run: downloadResume },
     { group: "Links", label: "GitHub", icon: "↗", hint: "DagmTesfu", run: open(GITHUB) },
     { group: "Links", label: "LinkedIn", icon: "↗", run: open(LINKEDIN) },
     { group: "Links", label: "Send an email", icon: "@", run: () => { location.href = `mailto:${EMAIL}`; } }
@@ -1706,7 +1828,7 @@ function setupPalette() {
   const render = () => {
     list.innerHTML = "";
     if (!filtered.length) {
-      list.innerHTML = '<li class="palette-empty">No results. Try “tabsplit”, “email”, or “theme”.</li>';
+      list.innerHTML = '<li class="palette-empty">No results. Try “tabsplit”, “resume”, or “theme”.</li>';
       input.removeAttribute("aria-activedescendant");
       return;
     }
